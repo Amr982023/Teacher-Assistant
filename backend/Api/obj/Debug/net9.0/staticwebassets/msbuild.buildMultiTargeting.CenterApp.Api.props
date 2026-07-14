@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\CenterApp.Api.props" />
+</Project>

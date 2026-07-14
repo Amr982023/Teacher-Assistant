@@ -1,0 +1,45 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\wwwroot\\assets\\index-BxyaD3NA.css",
+      "PackagePath": "staticwebassets\\assets\\index-BxyaD3NA.css"
+    },
+    {
+      "Id": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\wwwroot\\assets\\index-DQkm_8Mb.js",
+      "PackagePath": "staticwebassets\\assets\\index-DQkm_8Mb.js"
+    },
+    {
+      "Id": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\wwwroot\\favicon.svg",
+      "PackagePath": "staticwebassets\\favicon.svg"
+    },
+    {
+      "Id": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\wwwroot\\icons.svg",
+      "PackagePath": "staticwebassets\\icons.svg"
+    },
+    {
+      "Id": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.CenterApp.Api.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.CenterApp.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.CenterApp.Api.props",
+      "PackagePath": "build\\CenterApp.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.CenterApp.Api.props",
+      "PackagePath": "buildMultiTargeting\\CenterApp.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.CenterApp.Api.props",
+      "PackagePath": "buildTransitive\\CenterApp.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
