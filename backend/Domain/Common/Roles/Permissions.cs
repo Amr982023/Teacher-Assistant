@@ -55,6 +55,10 @@ namespace Domain.Common.Roles
         public const long ManageBackup = 1L << 20;
         public const long ManageLicense = 1L << 21;
 
+        // ---------- Attendance ----------
+        public const long ViewAttendance = 1L << 22;
+        public const long ManageAttendance = 1L << 23;
+
         /// <summary>Full-access mask used for the very first (Admin) account.</summary>
         public const long FullAccess = ~0L;
 
@@ -82,6 +86,8 @@ namespace Domain.Common.Roles
             new(ManageNotificationSettings,  "notifications.settings",    "Manage Notification Settings", "Notifications"),
             new(ManageBackup,                "system.backup",             "Manage Database Backups",   "System"),
             new(ManageLicense,               "system.license",           "Manage License Activation", "System"),
+            new(ViewAttendance,              "attendance.view",           "View Attendance",           "Groups"),
+            new(ManageAttendance,            "attendance.manage",         "Mark / Revert Attendance & Notify Parents", "Groups"),
         };
 
         public static bool Has(long mask, long permission) => (mask & permission) == permission;

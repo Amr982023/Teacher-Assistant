@@ -38,6 +38,8 @@ namespace Domain.Interfaces.Generic
 
         Task UpdateAsync(T entity);
 
+        void Detach(T entity);
+
         void UpdateRange(IEnumerable<T> entities);
 
         Task UpdateRangeAsync(IEnumerable<T> entities);

@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.Models;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Configurations
 {
@@ -14,20 +9,11 @@ namespace Infrastructure.Configurations
         public void Configure(EntityTypeBuilder<Exam> builder)
         {
             builder.ToTable("Exams");
-
             builder.HasKey(e => e.Id);
-
-            builder.Property(e => e.Name)
-                   .IsRequired()
-                   .HasMaxLength(100);
-
-            builder.Property(e => e.FullMark)
-                   .IsRequired();
-
-            builder.HasOne(e => e.Group)
-                   .WithMany()
-                   .HasForeignKey("GroupId");
+            builder.Property(e => e.Name).IsRequired().HasMaxLength(100);
+            builder.Property(e => e.FullMark).IsRequired();
+            builder.Property(e => e.PassPercentage).IsRequired().HasDefaultValue(50);
+            builder.HasOne(e => e.Group).WithMany().HasForeignKey("GroupId");
         }
     }
-
 }

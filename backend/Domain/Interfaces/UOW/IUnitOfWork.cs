@@ -12,7 +12,9 @@ namespace Domain.Interfaces.UOW
         // ---------- Core ----------
         IUser Users { get; }
         IRole Roles { get; }
- 
+        IAttendanceRepository AttendanceRecords { get; }
+        IPaymentSettingsRepository PaymentSettings { get; }
+
         IStudent Students { get; }
         IGrade Grades { get; }
         ISubjectRepository Subjects { get; }

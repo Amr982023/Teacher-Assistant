@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Domain.Common;
 using Domain.Interfaces.Repos;
 using Domain.Models;
 using Infrastructure.Repository.Generic;
@@ -18,7 +19,15 @@ namespace Infrastructure.Repository
         {
         }
 
-   
+        public async Task<IEnumerable<ClassSession>> GetAllAsync()
+        {
+            return await _dbSet.Include(s => s.Group)
+                .Include(s=>s.Status)
+                .ToListAsync();
+        }
+
+
+
         public async Task<IEnumerable<ClassSession>> GetUpcomingAsync(DateTime from)
         {
             return await _dbSet

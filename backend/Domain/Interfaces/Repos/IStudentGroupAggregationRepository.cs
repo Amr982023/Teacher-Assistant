@@ -21,6 +21,8 @@ namespace Domain.Interfaces.Repos
         Task<IEnumerable<StudentGroupAggregation>> GetByGroupAsync(int groupId);
 
         Task RemoveAsync(int studentId, int groupId);
+        Task<StudentGroupAggregation?> GetAsync(int studentId, int groupId);
+        Task<IEnumerable<StudentGroupAggregation>> GetActiveByGroupAsync(int groupId);
 
         Task RemoveAllAsync(int studentId);
     }

@@ -3,7 +3,13 @@
 :root {
   color-scheme: light;
 
-  --bg-gradient: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 35%, #eef9ff 70%, #f0fdfa 100%);
+  --bg-gradient: linear-gradient(
+    135deg,
+    #eef2ff 0%,
+    #f5f3ff 35%,
+    #eef9ff 70%,
+    #f0fdfa 100%
+  );
   --surface: 255, 255, 255;
   --surface-alpha: 0.55;
   --surface-border: 255, 255, 255;
@@ -13,9 +19,9 @@
   --text-secondary: #5b5d72;
   --text-muted: #8688a0;
 
-  --accent: 99, 102, 241;      /* indigo-500 */
-  --accent-2: 56, 189, 248;    /* sky-400 */
-  --accent-3: 168, 85, 247;    /* purple-500 */
+  --accent: 99, 102, 241; /* indigo-500 */
+  --accent-2: 56, 189, 248; /* sky-400 */
+  --accent-3: 168, 85, 247; /* purple-500 */
 
   --success: 34, 197, 94;
   --warning: 245, 158, 11;
@@ -29,7 +35,13 @@
 .dark {
   color-scheme: dark;
 
-  --bg-gradient: linear-gradient(135deg, #0b0f1e 0%, #141327 35%, #0e1a2b 70%, #0a1f1c 100%);
+  --bg-gradient: linear-gradient(
+    135deg,
+    #0b0f1e 0%,
+    #141327 35%,
+    #0e1a2b 70%,
+    #0a1f1c 100%
+  );
   --surface: 20, 22, 38;
   --surface-alpha: 0.45;
   --surface-border: 255, 255, 255;
@@ -52,7 +64,9 @@
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
 }
 
@@ -63,7 +77,9 @@ body {
   background: var(--bg-gradient);
   background-attachment: fixed;
   min-height: 100vh;
-  transition: background 0.4s ease, color 0.3s ease;
+  transition:
+    background 0.4s ease,
+    color 0.3s ease;
 }
 
 /* Decorative ambient blobs behind the glass layer */
@@ -119,7 +135,9 @@ body {
   backdrop-filter: blur(10px);
   color: var(--text-primary);
 }
-.glass-input::placeholder { color: var(--text-muted); }
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
 .glass-input:focus {
   outline: none;
   border-color: rgba(var(--accent), 0.6);
@@ -131,12 +149,21 @@ body {
   color: white;
   box-shadow: 0 8px 24px -8px rgba(var(--accent), 0.6);
 }
-.btn-gradient:hover { filter: brightness(1.06); }
-.btn-gradient:active { filter: brightness(0.96); }
+.btn-gradient:hover {
+  filter: brightness(1.06);
+}
+.btn-gradient:active {
+  filter: brightness(0.96);
+}
 
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
 ::-webkit-scrollbar-thumb {
   background: rgba(var(--accent), 0.35);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track {
+  background: transparent;
+}

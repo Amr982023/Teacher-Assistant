@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Application.DTOs;
 using Domain.Common;
 using Domain.Models;
 
 namespace Application.ServicesInterfaces
 {
+
     public interface IExamStatusService
     {
         Task<Result<ExamStatus>> CreateAsync(string name);

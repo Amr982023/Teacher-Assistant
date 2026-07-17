@@ -32,6 +32,11 @@ namespace Infrastructure.Configurations
 
             builder.HasIndex("StudentId", "GroupId")
                    .IsUnique();
+
+            builder.Property(x => x.DiscountPct).HasColumnType("decimal(5,2)").HasDefaultValue(0);
+            builder.Property(x => x.IsScholarship).HasDefaultValue(false);
+            builder.Property(x => x.EnrolledAt).IsRequired();
+            builder.Property(x => x.ScholarshipReason).HasMaxLength(300);
         }
     }
 

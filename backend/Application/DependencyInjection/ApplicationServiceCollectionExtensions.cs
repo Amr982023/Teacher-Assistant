@@ -38,6 +38,8 @@ namespace Application.DependencyInjection
             services.AddScoped<ISessionStatusService, SessionStatusService>();
             services.AddScoped<IMessageTypeService, MessageTypeService>();
             services.AddScoped<IMessageService, MessageService>();
+            services.AddScoped<IAttendanceService, AttendanceService>();
+            services.AddScoped<IPaymentSettingsService, PaymentSettingsService>();
 
 
             return services;

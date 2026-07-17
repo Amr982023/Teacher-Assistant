@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.DTOs;
 using Application.ServicesInterfaces;
 using Domain.Common;
 using Domain.Interfaces.UOW;
 using Domain.Models;
-
 namespace Application.Services
 {
     public class PaymentService : IPaymentService
@@ -14,23 +15,21 @@ namespace Application.Services
         public PaymentService(IUnitOfWork uow) => _uow = uow;
 
         public async Task<Result<Payment>> CreateAsync(
-            int studentId, int performedByUserId, decimal amount, int month)
+            int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null)
         {
             var student = await _uow.Students.GetByIdAsync(studentId);
             if (student is null)
                 return Result<Payment>.Failure("Student not found.");
-
+            var group = await _uow.Groups.GetWithSubjectGradeDetailsAsync(groupId);
+            if (group is null)
+                return Result<Payment>.Failure("Group not found.");
             var user = await _uow.Users.GetByIdAsync(performedByUserId);
             if (user is null)
                 return Result<Payment>.Failure("User (cashier) not found.");
 
-            if (month < 1 || month > 12)
-                return Result<Payment>.Failure("Invalid month value.");
-
-            var result = Payment.Create(student, user, amount, month);
+            var result = Payment.Create(student, group, user, amount, year, month, comment);
             if (!result.IsSuccess)
                 return Result<Payment>.Failure(result.ErrorMessage!);
-
             await _uow.Payments.AddAsync(result.Value!);
             await _uow.SaveChangesAsync();
             return Result<Payment>.Success(result.Value!);
@@ -49,19 +48,8 @@ namespace Application.Services
             var student = await _uow.Students.GetByIdAsync(studentId);
             if (student is null)
                 return Result<IEnumerable<Payment>>.Failure("Student not found.");
-
             var payments = await _uow.Payments.GetByStudentAsync(studentId);
             return Result<IEnumerable<Payment>>.Success(payments);
-        }
-
-        public async Task<Result<decimal>> GetTotalPaidAsync(int studentId, int month)
-        {
-            var student = await _uow.Students.GetByIdAsync(studentId);
-            if (student is null)
-                return Result<decimal>.Failure("Student not found.");
-
-            var total = await _uow.Payments.GetTotalPaidAsync(studentId, month);
-            return Result<decimal>.Success(total);
         }
 
         public async Task<Result<bool>> DeleteAsync(int id)
@@ -69,25 +57,132 @@ namespace Application.Services
             var payment = await _uow.Payments.GetByIdAsync(id);
             if (payment is null)
                 return Result<bool>.Failure("Payment not found.");
-
             await _uow.Payments.DeleteAsync(payment);
             await _uow.SaveChangesAsync();
             return Result<bool>.Success(true);
         }
 
-        public async Task<Result<IEnumerable<Student>>> GetUnpaidStudentsAsync(int month)
+        /// <summary>Computes due/paid/balance for one student in one group/month, for the payment form.</summary>
+        public async Task<Result<PaymentDueInfoDto>> GetDueInfoAsync(int studentId, int groupId, int year, int month)
         {
-            var allStudents = await _uow.Students.GetAllAsync();
-            var unpaid = new List<Student>();
+            var group = await _uow.Groups.GetWithSubjectGradeDetailsAsync(groupId);
+            if (group is null)
+                return Result<PaymentDueInfoDto>.Failure("Group not found.");
+            var student = await _uow.Students.GetByIdAsync(studentId);
+            if (student is null)
+                return Result<PaymentDueInfoDto>.Failure("Student not found.");
 
-            foreach (var student in allStudents)
+            var enrollment = await _uow.StudentGroupAggregations.GetAsync(studentId, groupId);
+            if (enrollment is null)
+                return Result<PaymentDueInfoDto>.Failure("Student is not enrolled in this group.");
+
+            var due = ComputeDue(group.SubjectGrade.SessionFees, enrollment.DiscountPct, enrollment.IsScholarship);
+            var paid = await _uow.Payments.GetTotalPaidAsync(studentId, groupId, year, month);
+
+            var dto = new PaymentDueInfoDto(
+                studentId, student.FirstName + " " + student.LastName,
+                groupId, group.Name, year, month,
+                group.SubjectGrade.SessionFees, enrollment.DiscountPct, enrollment.IsScholarship,
+                due, paid, due - paid);
+            return Result<PaymentDueInfoDto>.Success(dto);
+        }
+
+        /// <summary>
+        /// Outstanding balances across active groups. Tracking for a given student/group starts at
+        /// the later of the group's first session month and the student's enrollment month, and
+        /// stops at the group's deactivation month (inactive groups are excluded entirely unless a
+        /// specific groupId is requested).
+        /// </summary>
+        public async Task<Result<IEnumerable<OutstandingRecordDto>>> GetOutstandingAsync(
+            int? year, int? month, int? groupId, bool onlyActiveGroups = true)
+        {
+            var allGroups = (await _uow.Groups.GetAllWithDetailsAsync()).ToList();
+            var groups = allGroups.Where(g =>
+                (!groupId.HasValue || g.Id == groupId.Value) &&
+                (!onlyActiveGroups || g.IsActive));
+
+            var settings = await _uow.PaymentSettings.GetSingletonAsync();
+            var dueDays = settings?.DueDays ?? 7;
+
+            var results = new List<OutstandingRecordDto>();
+            var today = DateTime.UtcNow.Date;
+
+            foreach (var group in groups)
             {
-                var payments = await _uow.Payments.GetByStudentAsync(student.Id);
-                bool hasPaid = payments.Any(p => p.Month == month);
-                if (!hasPaid) unpaid.Add(student);
+                var enrollments = await _uow.StudentGroupAggregations.GetActiveByGroupAsync(group.Id);
+                var payments = (await _uow.Payments.GetByGroupAsync(group.Id, year)).ToList();
+
+                var rangeStart = new DateTime(group.FirstSessionDate.Year, group.FirstSessionDate.Month, 1);
+                var rangeEnd = group.DeactivatedAt.HasValue
+                    ? new DateTime(group.DeactivatedAt.Value.Year, group.DeactivatedAt.Value.Month, 1)
+                    : new DateTime(today.Year, today.Month, 1);
+
+                foreach (var enrollment in enrollments)
+                {
+                    var studentStart = new DateTime(enrollment.EnrolledAt.Year, enrollment.EnrolledAt.Month, 1);
+                    var start = studentStart > rangeStart ? studentStart : rangeStart;
+                    if (start > rangeEnd) continue;
+
+                    var due = ComputeDue(group.SubjectGrade.SessionFees, enrollment.DiscountPct, enrollment.IsScholarship);
+
+                    for (var cursor = start; cursor <= rangeEnd; cursor = cursor.AddMonths(1))
+                    {
+                        if (year.HasValue && cursor.Year != year.Value) continue;
+                        if (month.HasValue && cursor.Month != month.Value) continue;
+
+                        var paid = payments
+                            .Where(p => p.Student.Id == enrollment.Student.Id && p.Year == cursor.Year && p.Month == cursor.Month)
+                            .Sum(p => p.Amount);
+
+                        var balance = due - paid;
+                        if (balance <= 0) continue; // fully paid or credit — not outstanding
+
+                        var monthDueDate = new DateTime(cursor.Year, cursor.Month, 1).AddMonths(1).AddDays(-1).AddDays(dueDays);
+                        results.Add(new OutstandingRecordDto(
+                            enrollment.Student.Id, enrollment.Student.FirstName + " " + enrollment.Student.LastName,
+                            group.Id, group.Name,
+                            group.SubjectGrade.Subject?.Name ?? "—", group.SubjectGrade.Grade?.Name ?? "—",
+                            cursor.Year, cursor.Month, due, paid, balance,
+                            monthDueDate, today > monthDueDate));
+                    }
+                }
             }
 
-            return Result<IEnumerable<Student>>.Success(unpaid);
+            return Result<IEnumerable<OutstandingRecordDto>>.Success(
+                results.OrderBy(r => r.GroupName).ThenBy(r => r.Year).ThenBy(r => r.Month));
+        }
+
+        private static decimal ComputeDue(decimal sessionFees, decimal discountPct, bool isScholarship)
+            => isScholarship ? 0m : sessionFees * (1 - discountPct / 100m);
+
+        // ---------- Legacy methods (see IPaymentService for why these exist) ----------
+
+        public async Task<Result<decimal>> GetTotalPaidAsync(int studentId, int month)
+        {
+            var student = await _uow.Students.GetByIdAsync(studentId);
+            if (student is null)
+                return Result<decimal>.Failure("Student not found.");
+
+            var payments = await _uow.Payments.GetByStudentAsync(studentId);
+            var year = DateTime.UtcNow.Year;
+            var total = payments.Where(p => p.Year == year && p.Month == month).Sum(p => p.Amount);
+            return Result<decimal>.Success(total);
+        }
+
+        public async Task<Result<IEnumerable<Student>>> GetUnpaidStudentsAsync(int month)
+        {
+            var outstanding = await GetOutstandingAsync(DateTime.UtcNow.Year, month, null, true);
+            if (!outstanding.IsSuccess)
+                return Result<IEnumerable<Student>>.Failure(outstanding.ErrorMessage!);
+
+            var studentIds = outstanding.Value!.Select(o => o.StudentId).Distinct();
+            var students = new List<Student>();
+            foreach (var id in studentIds)
+            {
+                var s = await _uow.Students.GetByIdAsync(id);
+                if (s is not null) students.Add(s);
+            }
+            return Result<IEnumerable<Student>>.Success(students);
         }
     }
 }

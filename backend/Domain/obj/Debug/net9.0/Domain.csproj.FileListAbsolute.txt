@@ -5,6 +5,7 @@ E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.Gene
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.AssemblyInfoInputs.cache
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.AssemblyInfo.cs
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.csproj.CoreCompileInputs.cache
+E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.sourcelink.json
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.dll
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\refint\Domain.dll
 E:\Novexus Solution\TeacherAssistant\backend\Domain\obj\Debug\net9.0\Domain.pdb

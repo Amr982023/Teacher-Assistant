@@ -10,7 +10,7 @@ namespace Application.Services;
 public class StudentGroupAggregationService : IStudentGroupAggregationService
 {
     private readonly IUnitOfWork _uow;
- 
+
 
     public StudentGroupAggregationService(IUnitOfWork uow)
     {
@@ -19,10 +19,12 @@ public class StudentGroupAggregationService : IStudentGroupAggregationService
 
     // ── Enroll ────────────────────────────────────────────────────────────────
     /// <summary>
-    /// Validates and persists a new enrollment.
-    /// All business rules live in EnrollmentDomainService.
+    /// Validates and persists a new enrollment, including the optional discount / scholarship
+    /// financial terms for this student in this group.
+    /// All eligibility business rules still live in EnrollmentDomainService.
     /// </summary>
-    public async Task<Result<StudentGroupAggregation>> EnrollAsync(int studentId, int groupId)
+    public async Task<Result<StudentGroupAggregation>> EnrollAsync(
+        int studentId, int groupId, decimal discountPct = 0, bool isScholarship = false, string? scholarshipReason = null)
     {
         // 1. Load aggregates
         var student = await _uow.Students.GetWithGradeAsync(studentId);
@@ -32,6 +34,9 @@ public class StudentGroupAggregationService : IStudentGroupAggregationService
         var group = await _uow.Groups.GetWithSubjectGradeDetailsAsync(groupId);
         if (group is null)
             return Result<StudentGroupAggregation>.Failure("Group not found.");
+
+        if (discountPct < 0 || discountPct > 100)
+            return Result<StudentGroupAggregation>.Failure("Discount must be between 0 and 100.");
 
         // 2. Gather flags for domain service
         bool canJoin = student.Grade?.Id == group.SubjectGrade?.Grade?.Id;
@@ -43,7 +48,7 @@ public class StudentGroupAggregationService : IStudentGroupAggregationService
             await _uow.StudentGroupAggregations.ExistsWithSameSubjectAsync(
                 studentId, group.SubjectGrade?.Subject?.Id ?? 0);
 
-        // 3. Delegate all validation + creation to domain service
+        // 3. Delegate all eligibility validation + creation to domain service
         var result = EnrollmentDomainService.Enroll(student, group, canJoin,
                                      alreadyEnrolledSameGroup,
                                      alreadyEnrolledSameSubject);
@@ -51,7 +56,11 @@ public class StudentGroupAggregationService : IStudentGroupAggregationService
         if (!result.IsSuccess)
             return Result<StudentGroupAggregation>.Failure(result.ErrorMessage!);
 
-        // 4. Persist
+        // 4. Apply financial terms (discount / scholarship) before persisting.
+        //    Requires StudentGroupAggregation.SetFinancials — see StudentGroupAggregation.ADDITIONS.md.
+        result.Value!.SetFinancials(discountPct, isScholarship, scholarshipReason);
+
+        // 5. Persist
         await _uow.StudentGroupAggregations.AddAsync(result.Value!);
         await _uow.SaveChangesAsync();
         return Result<StudentGroupAggregation>.Success(result.Value!);

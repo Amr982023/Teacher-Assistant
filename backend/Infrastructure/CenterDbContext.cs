@@ -15,6 +15,7 @@ namespace Infrastructure
         {
         }
         public DbSet<User> Users => Set<User>();
+        public DbSet<AttendanceRecord> AttendanceRecords => Set<AttendanceRecord>();
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
         public DbSet<Student> Students => Set<Student>();
@@ -47,6 +48,10 @@ namespace Infrastructure
         {
             modelBuilder.Entity<Student>().Navigation(s => s.Registrations).UsePropertyAccessMode(PropertyAccessMode.Field);
             modelBuilder.Entity<Group>().Ignore(g => g.SubjectGrade);
+            modelBuilder.Entity<AttendanceRecord>(e =>
+            {
+                e.HasIndex("StudentId", "ClassSessionId").IsUnique(); // one record per student per session
+            });
             foreach (var fk in modelBuilder.Model
             .GetEntityTypes()
             .SelectMany(e => e.GetForeignKeys()))

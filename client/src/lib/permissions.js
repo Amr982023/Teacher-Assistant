@@ -31,10 +31,13 @@ export const PERMISSIONS = {
 
   ManageBackup: 1 << 20,
   ManageLicense: 1 << 21,
-}
+
+  ViewAttendance: 1 << 22,
+  ManageAttendance: 1 << 23,
+};
 
 /** @param {number|string} mask @param {number} permission */
 export function hasPermission(mask, permission) {
-  const m = typeof mask === 'string' ? Number(mask) : mask
-  return (m & permission) === permission
+  const m = typeof mask === "string" ? Number(mask) : mask;
+  return (m & permission) === permission;
 }

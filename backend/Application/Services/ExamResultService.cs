@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Application.DTOs;
 using Application.ServicesInterfaces;
 using Domain.Common;
 using Domain.Interfaces.UOW;
@@ -13,11 +9,46 @@ namespace Application.Services
     public class ExamResultService : IExamResultService
     {
         private readonly IUnitOfWork _uow;
-
         public ExamResultService(IUnitOfWork uow) => _uow = uow;
 
-        public async Task<Result<ExamResult>> CreateAsync(
-            int examId, int studentId, int statusId, int resultScore, bool exceptFullMark)
+        public async Task<Result<ExamResult>> GetByIdAsync(int id)
+        {
+            var result = await _uow.ExamResults.GetByIdAsync(id);
+            return result is null
+                ? Result<ExamResult>.Failure("Exam result not found.")
+                : Result<ExamResult>.Success(result);
+        }
+
+        public async Task<Result<IEnumerable<ExamResultDto>>> GetByExamAsync(int examId)
+        {
+            var results = await _uow.ExamResults.GetByExamAsync(examId);
+            return Result<IEnumerable<ExamResultDto>>.Success(results.Select(ToDto));
+        }
+
+        public async Task<Result<IEnumerable<ExamResultDto>>> GetByStudentAsync(int studentId)
+        {
+            var results = await _uow.ExamResults.GetByStudentAsync(studentId);
+            return Result<IEnumerable<ExamResultDto>>.Success(results.Select(ToDto));
+        }
+
+        public async Task<Result<IEnumerable<ExamRankingEntryDto>>> GetOverallRankingAsync(int? groupId, int? examId, int? year)
+        {
+            var results = await _uow.ExamResults.GetOverallAsync(groupId, examId, year);
+
+            // Same "best attempt per student" rule as single-exam ranking, kept unchanged.
+            var best = results
+                .GroupBy(r => r.Student.Id)
+                .Select(g => g.OrderByDescending(r => r.Result).First())
+                .OrderByDescending(r => r.Result)
+                .ToList();
+
+            var ranked = best.Select((r, i) => new ExamRankingEntryDto(
+                r.Student.Id, r.Student.FullName, r.Result, r.Exam.FullMark, r.IsPassed, i + 1, r.AttemptNumber));
+
+            return Result<IEnumerable<ExamRankingEntryDto>>.Success(ranked);
+        }
+
+        public async Task<Result<ExamResult>> CreateAsync(int examId, int studentId, int statusId, int resultScore, bool exceptFullMark)
         {
             var exam = await _uow.Exams.GetByIdAsync(examId);
             if (exam is null)
@@ -27,65 +58,70 @@ namespace Application.Services
             if (student is null)
                 return Result<ExamResult>.Failure("Student not found.");
 
+            // Enrollment is many-to-many via StudentGroupAggregation — check that instead of a direct FK
+            var isEnrolled = await _uow.StudentGroupAggregations.AnyAsync(
+                a => a.StudentId == studentId && a.GroupId == exam.Group.Id);
+            if (!isEnrolled)
+                return Result<ExamResult>.Failure("Student is not enrolled in this exam's group.");
+
             var status = await _uow.ExamStatuses.GetByIdAsync(statusId);
             if (status is null)
                 return Result<ExamResult>.Failure("Exam status not found.");
 
-            // Prevent duplicate result for same exam+student
-            var existing = await _uow.ExamResults.GetAsync(examId, studentId);
-            if (existing is not null)
-                return Result<ExamResult>.Failure(
-                    "An exam result already exists for this student and exam.");
+            var existing = await _uow.ExamResults.GetByExamAsync(examId);
+            var attemptNumber = existing.Count(r => r.Student.Id == studentId) + 1;
 
-            // Validate score doesn't exceed full mark (unless exceptFullMark)
-            if (!exceptFullMark && resultScore > exam.FullMark)
-                return Result<ExamResult>.Failure(
-                    $"Result ({resultScore}) exceeds full mark ({exam.FullMark}).");
+            var created = ExamResult.Create(exam, student, status, resultScore, exceptFullMark, attemptNumber);
+            if (!created.IsSuccess)
+                return Result<ExamResult>.Failure(created.ErrorMessage!);
 
-            var result = ExamResult.Create(exam, student, status, resultScore, exceptFullMark);
-            if (!result.IsSuccess)
-                return Result<ExamResult>.Failure(result.ErrorMessage!);
-
-            await _uow.ExamResults.AddAsync(result.Value!);
+            await _uow.ExamResults.AddAsync(created.Value!);
             await _uow.SaveChangesAsync();
-            return Result<ExamResult>.Success(result.Value!);
+            return Result<ExamResult>.Success(created.Value!);
         }
 
-        public async Task<Result<ExamResult>> GetByIdAsync(int id)
+        public async Task<Result<ExamResult>> UpdateAsync(int id, int statusId, int resultScore, bool exceptFullMark)
         {
-            var examResult = await _uow.ExamResults.GetByIdAsync(id);
-            return examResult is null
-                ? Result<ExamResult>.Failure("Exam result not found.")
-                : Result<ExamResult>.Success(examResult);
-        }
+            var result = await _uow.ExamResults.GetByIdAsync(id);
+            if (result is null)
+                return Result<ExamResult>.Failure("Exam result not found.");
 
-        public async Task<Result<ExamResult>> GetAsync(int examId, int studentId)
-        {
-            var examResult = await _uow.ExamResults.GetAsync(examId, studentId);
-            return examResult is null
-                ? Result<ExamResult>.Failure("Exam result not found.")
-                : Result<ExamResult>.Success(examResult);
-        }
+            var status = await _uow.ExamStatuses.GetByIdAsync(statusId);
+            if (status is null)
+                return Result<ExamResult>.Failure("Exam status not found.");
 
-        public async Task<Result<IEnumerable<ExamResult>>> GetByStudentAsync(int studentId)
-        {
-            var student = await _uow.Students.GetByIdAsync(studentId);
-            if (student is null)
-                return Result<IEnumerable<ExamResult>>.Failure("Student not found.");
+            var updated = result.UpdateScore(status, resultScore, exceptFullMark);
+            if (!updated.IsSuccess)
+                return Result<ExamResult>.Failure(updated.ErrorMessage!);
 
-            var results = await _uow.ExamResults.GetByStudentAsync(studentId);
-            return Result<IEnumerable<ExamResult>>.Success(results);
+            await _uow.ExamResults.UpdateAsync(result);
+            await _uow.SaveChangesAsync();
+            return Result<ExamResult>.Success(result);
         }
 
         public async Task<Result<bool>> DeleteAsync(int id)
         {
-            var examResult = await _uow.ExamResults.GetByIdAsync(id);
-            if (examResult is null)
+            var result = await _uow.ExamResults.GetByIdAsync(id);
+            if (result is null)
                 return Result<bool>.Failure("Exam result not found.");
 
-            await _uow.ExamResults.DeleteAsync(examResult);
+            await _uow.ExamResults.DeleteAsync(result);
             await _uow.SaveChangesAsync();
             return Result<bool>.Success(true);
         }
+
+        private static ExamResultDto ToDto(ExamResult r) =>
+            new(
+                r.Id,
+                r.Exam?.Id ?? 0,
+                r.Student?.Id ?? 0,
+                r.Student?.FullName ?? "-",
+                r.Status?.Id ?? 0,
+                r.Status?.Name ?? "-",
+                r.Result,
+                r.Exam?.FullMark ?? 0,
+                r.ExceptFullMark,
+                r.IsPassed,
+                r.AttemptNumber);
     }
 }

@@ -23,6 +23,7 @@ namespace Infrastructure.Repository.UOW
         private IStudent? _students;
         private IGrade? _grades;
         private ISubjectRepository? _subjects;
+        private IAttendanceRepository? _attendance;
 
         private ISubjectGradeHandlerRepository? _subjectGradeHandlers;
         private IGroup? _groups;
@@ -41,6 +42,7 @@ namespace Infrastructure.Repository.UOW
         private IMessageTypeRepository? _messageTypes;
 
         private ISessionStatusRepository? _sessionStatuses;
+        private IPaymentSettingsRepository? _paymentsettings;
 
         // ---------- Core ----------
         public IUser Users
@@ -49,10 +51,14 @@ namespace Infrastructure.Repository.UOW
         public IRole Roles
             => _roles ??= new RoleRepository(_context);
 
-       
+        public IAttendanceRepository AttendanceRecords
+             => _attendance ??= new AttendanceRepository(_context);
 
         public IStudent Students
             => _students ??= new StudentRepository(_context);
+
+        public IPaymentSettingsRepository PaymentSettings
+            => _paymentsettings ??= new PaymentSettingsRepository(_context);
 
         public IGrade Grades
             => _grades ??= new GradeRepository(_context);

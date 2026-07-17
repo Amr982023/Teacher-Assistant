@@ -5,7 +5,6 @@ using Application.ServicesInterfaces;
 using Domain.Common;
 using Domain.Interfaces.UOW;
 using Domain.Models;
-
 namespace Application.Services
 {
     public class GroupService : IGroupService
@@ -18,11 +17,9 @@ namespace Application.Services
             var handler = await _uow.SubjectGradeHandlers.GetByIdAsync(subjectGradeHandlerId);
             if (handler is null)
                 return Result<Group>.Failure("Subject/Grade handler not found.");
-
             var result = Group.Create(name, handler, firstSessionDate);
             if (!result.IsSuccess)
                 return Result<Group>.Failure(result.ErrorMessage!);
-
             await _uow.Groups.AddAsync(result.Value!);
             await _uow.SaveChangesAsync();
             return Result<Group>.Success(result.Value!);
@@ -33,12 +30,32 @@ namespace Application.Services
             var group = await _uow.Groups.GetByIdAsync(id);
             if (group is null)
                 return Result<Group>.Failure("Group not found.");
-
             var handler = await _uow.SubjectGradeHandlers.GetByIdAsync(subjectGradeHandlerId);
             if (handler is null)
                 return Result<Group>.Failure("Subject/Grade handler not found.");
-
             group.Update(name, handler, firstSessionDate);
+            await _uow.Groups.UpdateAsync(group);
+            await _uow.SaveChangesAsync();
+            return Result<Group>.Success(group);
+        }
+
+        public async Task<Result<Group>> ActivateAsync(int id)
+        {
+            var group = await _uow.Groups.GetByIdAsync(id);
+            if (group is null)
+                return Result<Group>.Failure("Group not found.");
+            group.Activate();
+            await _uow.Groups.UpdateAsync(group);
+            await _uow.SaveChangesAsync();
+            return Result<Group>.Success(group);
+        }
+
+        public async Task<Result<Group>> DeactivateAsync(int id)
+        {
+            var group = await _uow.Groups.GetByIdAsync(id);
+            if (group is null)
+                return Result<Group>.Failure("Group not found.");
+            group.Deactivate();
             await _uow.Groups.UpdateAsync(group);
             await _uow.SaveChangesAsync();
             return Result<Group>.Success(group);
@@ -51,7 +68,6 @@ namespace Application.Services
                 ? Result<Group>.Failure("Group not found.")
                 : Result<Group>.Success(group);
         }
-
         public async Task<Result<Group>> GetWithSessionsAsync(int id)
         {
             var group = await _uow.Groups.GetWithSessionsAsync(id);
@@ -59,7 +75,6 @@ namespace Application.Services
                 ? Result<Group>.Failure("Group not found.")
                 : Result<Group>.Success(group);
         }
-
         public async Task<Result<Group>> GetWithSubjectGradeDetailsAsync(int id)
         {
             var group = await _uow.Groups.GetWithSubjectGradeDetailsAsync(id);
@@ -67,16 +82,21 @@ namespace Application.Services
                 ? Result<Group>.Failure("Group not found.")
                 : Result<Group>.Success(group);
         }
-
         public async Task<Result<IEnumerable<Group>>> GetAllAsync()
         {
             var groups = await _uow.Groups.GetAllWithDetailsAsync();
             return Result<IEnumerable<Group>>.Success(groups);
         }
-
         public async Task<Result<IEnumerable<Group>>> GetByGradeAsync(int gradeId)
         {
             var groups = await _uow.Groups.GetByGradeAsync(gradeId);
+            return Result<IEnumerable<Group>>.Success(groups);
+        }
+
+        /// <summary>Server-side filtering for the Groups page (status, year, grade, subject).</summary>
+        public async Task<Result<IEnumerable<Group>>> GetFilteredAsync(bool? isActive, int? year, int? gradeId, int? subjectId)
+        {
+            var groups = await _uow.Groups.GetFilteredAsync(isActive, year, gradeId, subjectId);
             return Result<IEnumerable<Group>>.Success(groups);
         }
 
@@ -85,13 +105,11 @@ namespace Application.Services
             var groups = await _uow.Groups.GetByStudentWithDetailsAsync(studentId);
             return Result<IEnumerable<Group>>.Success(groups);
         }
-
         public async Task<Result<bool>> DeleteAsync(int id)
         {
             var group = await _uow.Groups.GetByIdAsync(id);
             if (group is null)
                 return Result<bool>.Failure("Group not found.");
-
             await _uow.Groups.DeleteAsync(group);
             await _uow.SaveChangesAsync();
             return Result<bool>.Success(true);

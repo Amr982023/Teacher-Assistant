@@ -1,28 +1,29 @@
-import { useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import Sidebar from './Sidebar'
-import Topbar from './Topbar'
-import Footer from './Footer'
+import { useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import Topbar from "./Topbar";
+import Footer from "./Footer";
 
 const TITLES = {
-  '/': 'Dashboard',
-  '/students': 'Students',
-  '/groups': 'Groups',
-  '/sessions': 'Sessions',
-  '/exams': 'Exams',
-  '/payments': 'Payments',
-  '/notifications': 'Notifications',
-  '/lookups': 'Lookups',
-  '/users': 'Users',
-  '/roles': 'Roles & Permissions',
-  '/backup': 'Backups',
-  '/license': 'License',
-}
+  "/": "Dashboard",
+  "/students": "Students",
+  "/groups": "Groups",
+  "/sessions": "Sessions",
+  "/exams": "Exams",
+  "/payments": "Payments",
+  "/payments/outstanding": "Outstanding Payments",
+  "/notifications": "Notifications",
+  "/lookups": "Lookups",
+  "/users": "Users",
+  "/roles": "Roles & Permissions",
+  "/backup": "Backups",
+  "/license": "License",
+};
 
 export default function AppLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const location = useLocation()
-  const title = TITLES[location.pathname] || 'Center App'
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+  const title = TITLES[location.pathname] || "Center App";
 
   return (
     <div className="relative min-h-screen flex">
@@ -40,5 +41,5 @@ export default function AppLayout() {
         </div>
       </div>
     </div>
-  )
+  );
 }

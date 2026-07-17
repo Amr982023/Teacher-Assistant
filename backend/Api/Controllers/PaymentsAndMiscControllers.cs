@@ -17,7 +17,7 @@ namespace Api.Controllers
             _notifications = notifications;
         }
 
-        public record CreatePaymentRequest(int StudentId, decimal Amount, int Month);
+        public record CreatePaymentRequest(int StudentId, int GroupId, decimal Amount, int Year, int Month, string? Comment);
 
         [HttpGet("{id:int}")]
         [RequirePermission(Permissions.ViewPayments)]
@@ -27,15 +27,22 @@ namespace Api.Controllers
         [RequirePermission(Permissions.ViewPayments)]
         public async Task<IActionResult> GetByStudent(int studentId) => FromResult(await _payments.GetByStudentAsync(studentId));
 
-        [HttpGet("unpaid/{month:int}")]
+        [HttpGet("due")]
         [RequirePermission(Permissions.ViewPayments)]
-        public async Task<IActionResult> GetUnpaid(int month) => FromResult(await _payments.GetUnpaidStudentsAsync(month));
+        public async Task<IActionResult> GetDue([FromQuery] int studentId, [FromQuery] int groupId, [FromQuery] int year, [FromQuery] int month)
+            => FromResult(await _payments.GetDueInfoAsync(studentId, groupId, year, month));
+
+        [HttpGet("outstanding")]
+        [RequirePermission(Permissions.ViewPayments)]
+        public async Task<IActionResult> GetOutstanding(
+            [FromQuery] int? year, [FromQuery] int? month, [FromQuery] int? groupId, [FromQuery] bool onlyActiveGroups = true)
+            => FromResult(await _payments.GetOutstandingAsync(year, month, groupId, onlyActiveGroups));
 
         [HttpPost]
         [RequirePermission(Permissions.ManagePayments)]
         public async Task<IActionResult> Create([FromBody] CreatePaymentRequest r)
         {
-            var result = await _payments.CreateAsync(r.StudentId, CurrentUserId, r.Amount, r.Month);
+            var result = await _payments.CreateAsync(r.StudentId, r.GroupId, CurrentUserId, r.Amount, r.Year, r.Month, r.Comment);
             return FromResultCreated(result, nameof(GetById), new { id = result.Value?.Id });
         }
 

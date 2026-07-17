@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Application.DTOs;
 using Domain.Common;
 using Domain.Models;
 
@@ -10,10 +6,12 @@ namespace Application.ServicesInterfaces
 {
     public interface IExamResultService
     {
-        Task<Result<ExamResult>> CreateAsync(int examId, int studentId, int statusId, int resultScore, bool exceptFullMark);
         Task<Result<ExamResult>> GetByIdAsync(int id);
-        Task<Result<ExamResult>> GetAsync(int examId, int studentId);
-        Task<Result<IEnumerable<ExamResult>>> GetByStudentAsync(int studentId);
+        Task<Result<IEnumerable<ExamResultDto>>> GetByExamAsync(int examId);
+        Task<Result<IEnumerable<ExamResultDto>>> GetByStudentAsync(int studentId);
+        Task<Result<IEnumerable<ExamRankingEntryDto>>> GetOverallRankingAsync(int? groupId, int? examId, int? year);
+        Task<Result<ExamResult>> CreateAsync(int examId, int studentId, int statusId, int resultScore, bool exceptFullMark);
+        Task<Result<ExamResult>> UpdateAsync(int id, int statusId, int resultScore, bool exceptFullMark);
         Task<Result<bool>> DeleteAsync(int id);
     }
 }

@@ -1,4 +1,5 @@
 using Api.Security;
+using Application.Services;
 using Application.ServicesInterfaces;
 using Domain.Common.Roles;
 using Microsoft.AspNetCore.Mvc;
@@ -14,10 +15,12 @@ namespace Api.Controllers
         private readonly IMessageTypeService _messageTypes;
         private readonly ISessionStatusService _sessionStatuses;
         private readonly IExamStatusService _examStatuses;
+        private readonly IPaymentSettingsService _paymentSettings;
 
         public LookupsController(
             IGradeService grades, ISubjectService subjects, ISubjectGradeHandlerService sgh,
-            IMessageTypeService messageTypes, ISessionStatusService sessionStatuses, IExamStatusService examStatuses)
+            IMessageTypeService messageTypes, ISessionStatusService sessionStatuses, IExamStatusService examStatuses,
+            IPaymentSettingsService paymentSettings)
         {
             _grades = grades;
             _subjects = subjects;
@@ -25,6 +28,7 @@ namespace Api.Controllers
             _messageTypes = messageTypes;
             _sessionStatuses = sessionStatuses;
             _examStatuses = examStatuses;
+            _paymentSettings = paymentSettings;
         }
 
         public record NameRequest(string Name);
@@ -109,5 +113,16 @@ namespace Api.Controllers
         [HttpDelete("exam-statuses/{id:int}")]
         [RequirePermission(Permissions.ManageLookups)]
         public async Task<IActionResult> DeleteExamStatus(int id) => FromResult(await _examStatuses.DeleteAsync(id));
+
+        // ---------- Payment settings (due days for outstanding alerts) ----------
+        public record DueDaysRequest(int DueDays);
+
+        [HttpGet("payment-settings")]
+        [RequirePermission(Permissions.ViewLookups)]
+        public async Task<IActionResult> GetPaymentSettings() => FromResult(await _paymentSettings.GetAsync());
+
+        [HttpPut("payment-settings")]
+        [RequirePermission(Permissions.ManageLookups)]
+        public async Task<IActionResult> UpdatePaymentSettings([FromBody] DueDaysRequest r) => FromResult(await _paymentSettings.UpdateAsync(r.DueDays));
     }
 }

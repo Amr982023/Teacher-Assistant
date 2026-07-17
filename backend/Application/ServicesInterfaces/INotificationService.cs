@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Application.DTOs;
+using Domain.Models;
 
 namespace Application.ServicesInterfaces
 {
@@ -12,6 +13,11 @@ namespace Application.ServicesInterfaces
     /// </summary>
     public interface INotificationService
     {
+        // add to INotificationService
+        Task SendAttendanceMarkedAsync(int attendanceRecordId);
+        Task<int> SendExamResultsBulkAsync(int examId, bool sendEmail, bool sendWhatsApp);
+        Task<NotifyResultDto> SendAbsenceNotifyAsync(ClassSession session, IEnumerable<AttendanceRecord> absentRecords, bool sendEmail, bool sendWhatsApp);
+        Task<NotifyResultDto> SendAttendanceNotifyAllAsync(ClassSession session, IEnumerable<AttendanceRecord> presentRecords, bool sendEmail, bool sendWhatsApp);
         Task SendPaymentReceivedAsync(int paymentId, bool sendEmail = true, bool sendWhatsApp = true);
         Task SendExamResultPublishedAsync(int examResultId, bool sendEmail = true, bool sendWhatsApp = true);
         Task SendEnrollmentConfirmedAsync(int studentId, int groupId, bool sendEmail = true, bool sendWhatsApp = true);

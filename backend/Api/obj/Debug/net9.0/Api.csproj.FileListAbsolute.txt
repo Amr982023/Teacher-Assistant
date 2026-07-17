@@ -159,6 +159,7 @@ E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\Api.AssemblyIn
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\Api.csproj.CoreCompileInputs.cache
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\CenterApp.Api.MvcApplicationPartsAssemblyInfo.cs
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\CenterApp.Api.MvcApplicationPartsAssemblyInfo.cache
+E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\Api.sourcelink.json
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\scopedcss\bundle\CenterApp.Api.styles.css
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\compressed\dis75ye5az-705hpb5ivr.gz
 E:\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net9.0\compressed\w0z1h1y63d-2eqrqmsulg.gz
