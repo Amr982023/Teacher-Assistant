@@ -14,8 +14,32 @@ export const licenseApi = {
     api.post("/license/activate", { serialKey }).then((r) => r.data),
 };
 
+// Add these to endpoints.js (alongside your existing exports).
+
+export const deductionsApi = {
+  // params: { from, to, page, pageSize } — any subset
+  list: (params = {}) => api.get("/deductions", { params }).then((r) => r.data),
+  create: (payload) => api.post("/deductions", payload).then((r) => r.data),
+  remove: (id) => api.delete(`/deductions/${id}`).then((r) => r.data),
+};
+
+export const cashDrawerApi = {
+  summary: (params = {}) =>
+    api.get("/cash-drawer/summary", { params }).then((r) => r.data),
+  // params: { from, to, page, pageSize } — any subset
+  ledger: (params = {}) =>
+    api.get("/cash-drawer/ledger", { params }).then((r) => r.data),
+  addManual: (payload) =>
+    api.post("/cash-drawer/manual", payload).then((r) => r.data),
+};
+
+// Extend your existing dashboardApi with the per-tab stats endpoints:
 export const dashboardApi = {
   stats: () => api.get("/dashboard/stats").then((r) => r.data),
+  students: () => api.get("/dashboard/students").then((r) => r.data),
+  groups: () => api.get("/dashboard/groups").then((r) => r.data),
+  sessions: () => api.get("/dashboard/sessions").then((r) => r.data),
+  payments: () => api.get("/dashboard/payments").then((r) => r.data),
 };
 
 export const attendanceApi = {
@@ -135,16 +159,18 @@ export const examsApi = {
 export const examResultsApi = {
   get: (id) => api.get(`/exam-results/${id}`).then((r) => r.data),
 
-  // was missing — ExamsPage.jsx calls this in openResults()
   byExam: (examId) =>
     api.get(`/exam-results/by-exam/${examId}`).then((r) => r.data),
 
   byStudent: (studentId) =>
     api.get(`/exam-results/by-student/${studentId}`).then((r) => r.data),
 
+  // was missing — ExamsPage.jsx calls this in loadOverallRanking() for the "Overall ranking" tab
+  overallRanking: (params = {}) =>
+    api.get("/exam-results/ranking/overall", { params }).then((r) => r.data),
+
   create: (payload) => api.post("/exam-results", payload).then((r) => r.data),
 
-  // was missing — ExamsPage.jsx calls this in handleSaveResult() when editing
   update: (id, payload) =>
     api.put(`/exam-results/${id}`, payload).then((r) => r.data),
 
@@ -153,7 +179,6 @@ export const examResultsApi = {
       .post(`/exam-results/${id}/publish-notify`, null, { params: opts })
       .then((r) => r.data),
 
-  // was missing — ExamsPage.jsx calls this in notifyAll()
   notifyExam: (examId, opts) =>
     api
       .post(`/exam-results/notify-exam/${examId}`, null, { params: opts })
@@ -161,7 +186,6 @@ export const examResultsApi = {
 
   remove: (id) => api.delete(`/exam-results/${id}`).then((r) => r.data),
 };
-
 export const paymentsApi = {
   get: (id) => api.get(`/payments/${id}`).then((r) => r.data),
   byStudent: (studentId) =>

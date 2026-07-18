@@ -31,21 +31,41 @@ namespace Application.Services
             return Result<IEnumerable<ExamResultDto>>.Success(results.Select(ToDto));
         }
 
-        public async Task<Result<IEnumerable<ExamRankingEntryDto>>> GetOverallRankingAsync(int? groupId, int? examId, int? year)
+        public async Task<Result<IEnumerable<ExamOverallRankingEntryDto>>> GetOverallRankingAsync(int? groupId, int? examId, int? year)
         {
             var results = await _uow.ExamResults.GetOverallAsync(groupId, examId, year);
 
-            // Same "best attempt per student" rule as single-exam ranking, kept unchanged.
-            var best = results
-                .GroupBy(r => r.Student.Id)
-                .Select(g => g.OrderByDescending(r => r.Result).First())
-                .OrderByDescending(r => r.Result)
-                .ToList();
+            var ranked = results
+                .GroupBy(r => r.Student)
+                .Select(studentGroup =>
+                {
+                    // Best attempt per exam only — a retake doesn't get counted twice in the average.
+                    var bestPerExam = studentGroup
+                        .GroupBy(r => r.Exam.Id)
+                        .Select(g => g.OrderByDescending(r => r.Result).First())
+                        .ToList();
 
-            var ranked = best.Select((r, i) => new ExamRankingEntryDto(
-                r.Student.Id, r.Student.FullName, r.Result, r.Exam.FullMark, r.IsPassed, i + 1, r.AttemptNumber));
+                    var examsCounted = bestPerExam.Count;
+                    var passCount = bestPerExam.Count(r => r.IsPassed);
+                    var avgPercent = examsCounted == 0
+                        ? 0m
+                        : bestPerExam.Average(r => (decimal)r.Result / r.Exam.FullMark * 100m);
 
-            return Result<IEnumerable<ExamRankingEntryDto>>.Success(ranked);
+                    return new
+                    {
+                        studentGroup.Key.Id,
+                        studentGroup.Key.FullName,
+                        GroupName = bestPerExam.FirstOrDefault()?.Exam.Group?.Name,
+                        AveragePercent = Math.Round(avgPercent, 1),
+                        ExamsCounted = examsCounted,
+                        PassCount = passCount,
+                    };
+                })
+                .OrderByDescending(x => x.AveragePercent)
+                .Select((x, i) => new ExamOverallRankingEntryDto(
+                    x.Id, x.FullName, x.GroupName, x.AveragePercent, x.ExamsCounted, x.PassCount, i + 1));
+
+            return Result<IEnumerable<ExamOverallRankingEntryDto>>.Success(ranked);
         }
 
         public async Task<Result<ExamResult>> CreateAsync(int examId, int studentId, int statusId, int resultScore, bool exceptFullMark)

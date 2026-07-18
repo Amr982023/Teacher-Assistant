@@ -354,20 +354,16 @@ export default function ExamsPage() {
 
   const rankingColumns = [
     { key: "rank", header: "#", render: (r) => `#${r.rank}` },
+    { key: "studentName", header: "Student" },
+    { key: "groupName", header: "Group", render: (r) => r.groupName || "—" },
     {
-      key: "name",
-      header: "Student",
-      render: (r) => (r.groupName ? `${r.studentName}` : r.studentName),
-    },
-    { key: "group", header: "Group", render: (r) => r.groupName || "—" },
-    {
-      key: "avg",
+      key: "averageScorePercent",
       header: "Average",
       render: (r) => `${r.averageScorePercent}%`,
     },
-    { key: "exams", header: "Exams counted" },
+    { key: "examsCounted", header: "Exams counted" },
     {
-      key: "passes",
+      key: "passCount",
       header: "Passed",
       render: (r) => `${r.passCount}/${r.examsCounted}`,
     },

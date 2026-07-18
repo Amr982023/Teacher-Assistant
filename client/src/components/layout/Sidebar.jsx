@@ -6,6 +6,8 @@ import {
   CalendarClock,
   ClipboardList,
   Wallet,
+  Banknote,
+  MinusCircle,
   AlertCircle,
   ShieldCheck,
   UserCog,
@@ -21,7 +23,8 @@ import clsx from "clsx";
 import { PERMISSIONS } from "../../lib/permissions";
 import { usePermission } from "../ui/PermissionGate";
 import { useThemeStore } from "../../store/themeStore";
-import NovexusLogo from "./NovexusLogo";
+import logoDark from "./logo.png";
+import logoLight from "./logolightmode.png";
 
 const NAV_ITEMS = [
   {
@@ -67,6 +70,18 @@ const NAV_ITEMS = [
     label: "Outstanding",
     icon: AlertCircle,
     permission: PERMISSIONS.ViewPayments,
+  },
+  {
+    to: "/deductions",
+    label: "Deductions",
+    icon: MinusCircle,
+    permission: PERMISSIONS.ViewDeductions,
+  },
+  {
+    to: "/cash-drawer",
+    label: "Cash Drawer",
+    icon: Banknote,
+    permission: PERMISSIONS.ViewCashDrawer,
   },
   {
     to: "/notifications",
@@ -129,6 +144,20 @@ function NavItem({ item }) {
   );
 }
 
+function NovexusLogo({ size = 26 }) {
+  const theme = useThemeStore((s) => s.theme);
+  const src = theme === "dark" ? logoDark : logoLight;
+
+  return (
+    <img
+      src={src}
+      alt="Novexus Solutions"
+      style={{ height: size }}
+      className="w-auto object-contain transition-opacity duration-200"
+    />
+  );
+}
+
 export default function Sidebar({ open, onClose }) {
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggle);
@@ -151,12 +180,12 @@ export default function Sidebar({ open, onClose }) {
           <div className="flex items-center justify-between px-1 mb-2">
             <div className="flex items-center gap-2.5">
               <div className="h-9 w-9 rounded-xl btn-gradient flex items-center justify-center font-bold text-sm">
-                CA
+                TA
               </div>
               <div className="leading-tight">
-                <p className="font-semibold text-sm">Center App</p>
+                <p className="font-semibold text-sm">Teacher Assistant</p>
                 <p className="text-[11px] text-[color:var(--text-muted)]">
-                  Teacher Assistant
+                  Managment System
                 </p>
               </div>
             </div>
@@ -182,8 +211,8 @@ export default function Sidebar({ open, onClose }) {
             {theme === "dark" ? "Light mode" : "Dark mode"}
           </button>
 
-          <div className="border-t border-black/5 dark:border-white/10 pt-3 flex flex-col gap-1.5">
-            <NovexusLogo size={26} />
+          <div className="border-t border-black/5 dark:border-white/10 pt-0 flex flex-col gap-0">
+            <NovexusLogo size={150} />
             <p className="text-[11px] text-[color:var(--text-muted)]">
               © {new Date().getFullYear()} Novexus Solutions. All rights
               reserved.

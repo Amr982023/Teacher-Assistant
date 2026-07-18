@@ -12,6 +12,8 @@ const TITLES = {
   "/exams": "Exams",
   "/payments": "Payments",
   "/payments/outstanding": "Outstanding Payments",
+  "/deductions": "Deductions",
+  "/cash-drawer": "Cash Drawer",
   "/notifications": "Notifications",
   "/lookups": "Lookups",
   "/users": "Users",

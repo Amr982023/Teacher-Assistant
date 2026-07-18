@@ -44,6 +44,9 @@ namespace Infrastructure.Repository.UOW
         private ISessionStatusRepository? _sessionStatuses;
         private IPaymentSettingsRepository? _paymentsettings;
 
+        private IDeductionRepository? _deductions;
+        private ICashTransactionRepository? _cashTransactions;
+
         // ---------- Core ----------
         public IUser Users
             => _users ??= new UserRepository(_context);
@@ -109,6 +112,13 @@ namespace Infrastructure.Repository.UOW
         // ---------- Session / Lookup ----------
         public ISessionStatusRepository SessionStatuses
             => _sessionStatuses ??= new SessionStatusRepository(_context);
+
+        // ---------- Deductions & Cash Drawer ----------
+        public IDeductionRepository Deductions
+            => _deductions ??= new DeductionRepository(_context);
+
+        public ICashTransactionRepository CashTransactions
+            => _cashTransactions ??= new CashTransactionRepository(_context);
 
         // ---------- Commit ----------
         public Task<int> SaveChangesAsync()

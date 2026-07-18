@@ -34,6 +34,12 @@ export const PERMISSIONS = {
 
   ViewAttendance: 1 << 22,
   ManageAttendance: 1 << 23,
+
+  ViewDeductions: 1 << 24,
+  ManageDeductions: 1 << 25,
+
+  ViewCashDrawer: 1 << 26,
+  ManageCashDrawer: 1 << 27,
 };
 
 /** @param {number|string} mask @param {number} permission */

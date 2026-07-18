@@ -9,6 +9,8 @@ import SessionsPage from "./features/sessions/SessionsPage";
 import ExamsPage from "./features/exams/ExamsPage";
 import PaymentsPage from "./features/payments/PaymentsPage";
 import OutstandingPaymentsPage from "./features/payments/OutstandingPaymentsPage";
+import DeductionsPage from "./features/Deduction/Deductionspage";
+import CashDrawerPage from "./features/dashboard/Cashdrawerpage";
 import UsersPage from "./features/users/UsersPage";
 import RolesPage from "./features/roles/RolesPage";
 import LookupsPage from "./features/lookups/LookupsPage";
@@ -40,6 +42,8 @@ export default function App() {
               path="/payments/outstanding"
               element={<OutstandingPaymentsPage />}
             />
+            <Route path="/deductions" element={<DeductionsPage />} />
+            <Route path="/cash-drawer" element={<CashDrawerPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/roles" element={<RolesPage />} />
             <Route path="/lookups" element={<LookupsPage />} />

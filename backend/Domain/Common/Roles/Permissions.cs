@@ -59,6 +59,14 @@ namespace Domain.Common.Roles
         public const long ViewAttendance = 1L << 22;
         public const long ManageAttendance = 1L << 23;
 
+        // ---------- Deductions ----------
+        public const long ViewDeductions = 1L << 24;
+        public const long ManageDeductions = 1L << 25;
+
+        // ---------- Cash Drawer ----------
+        public const long ViewCashDrawer = 1L << 26;
+        public const long ManageCashDrawer = 1L << 27;
+
         /// <summary>Full-access mask used for the very first (Admin) account.</summary>
         public const long FullAccess = ~0L;
 
@@ -88,6 +96,10 @@ namespace Domain.Common.Roles
             new(ManageLicense,               "system.license",           "Manage License Activation", "System"),
             new(ViewAttendance,              "attendance.view",           "View Attendance",           "Groups"),
             new(ManageAttendance,            "attendance.manage",         "Mark / Revert Attendance & Notify Parents", "Groups"),
+            new(ViewDeductions,              "deductions.view",           "View Deductions",           "Deductions"),
+            new(ManageDeductions,            "deductions.manage",         "Create / Delete Deductions", "Deductions"),
+            new(ViewCashDrawer,              "cashdrawer.view",           "View Cash Drawer",          "Cash Drawer"),
+            new(ManageCashDrawer,            "cashdrawer.manage",         "Add Manual Cash Entries",   "Cash Drawer"),
         };
 
         public static bool Has(long mask, long permission) => (mask & permission) == permission;

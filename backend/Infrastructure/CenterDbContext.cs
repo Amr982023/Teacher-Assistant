@@ -21,8 +21,10 @@ namespace Infrastructure
         public DbSet<Student> Students => Set<Student>();
         public DbSet<Grade> Grades => Set<Grade>();
         public DbSet<Subject> Subjects => Set<Subject>();
+        public DbSet<Deduction> Deductions => Set<Deduction>();
+        public DbSet<CashTransaction> CashTransactions => Set<CashTransaction>();
 
-       
+
         public DbSet<SubjectGradeHandler> SubjectGradeHandlers => Set<SubjectGradeHandler>();
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<GroupSchedule> GroupSchedules => Set<GroupSchedule>();
@@ -48,6 +50,7 @@ namespace Infrastructure
         {
             modelBuilder.Entity<Student>().Navigation(s => s.Registrations).UsePropertyAccessMode(PropertyAccessMode.Field);
             modelBuilder.Entity<Group>().Ignore(g => g.SubjectGrade);
+
             modelBuilder.Entity<AttendanceRecord>(e =>
             {
                 e.HasIndex("StudentId", "ClassSessionId").IsUnique(); // one record per student per session

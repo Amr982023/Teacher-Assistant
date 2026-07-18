@@ -40,6 +40,8 @@ namespace Application.DependencyInjection
             services.AddScoped<IMessageService, MessageService>();
             services.AddScoped<IAttendanceService, AttendanceService>();
             services.AddScoped<IPaymentSettingsService, PaymentSettingsService>();
+            services.AddScoped<IDeductionService, DeductionService>();
+            services.AddScoped<ICashDrawerService, CashDrawerService>();
 
 
             return services;

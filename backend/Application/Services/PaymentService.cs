@@ -12,7 +12,13 @@ namespace Application.Services
     public class PaymentService : IPaymentService
     {
         private readonly IUnitOfWork _uow;
-        public PaymentService(IUnitOfWork uow) => _uow = uow;
+        private readonly ICashDrawerService _cashDrawer;
+
+        public PaymentService(IUnitOfWork uow, ICashDrawerService cashDrawer)
+        {
+            _uow = uow;
+            _cashDrawer = cashDrawer;
+        }
 
         public async Task<Result<Payment>> CreateAsync(
             int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null)
@@ -32,6 +38,11 @@ namespace Application.Services
                 return Result<Payment>.Failure(result.ErrorMessage!);
             await _uow.Payments.AddAsync(result.Value!);
             await _uow.SaveChangesAsync();
+
+            // Every payment adds cash to the drawer.
+            await _cashDrawer.RecordPaymentAsync(
+                result.Value!.Id, amount, $"Payment from {student.FirstName} {student.LastName}");
+
             return Result<Payment>.Success(result.Value!);
         }
 
@@ -59,6 +70,11 @@ namespace Application.Services
                 return Result<bool>.Failure("Payment not found.");
             await _uow.Payments.DeleteAsync(payment);
             await _uow.SaveChangesAsync();
+
+            // Put the money back out of the drawer rather than mutating ledger history.
+            await _cashDrawer.RecordReversalAsync(
+                CashTransactionSource.Payment, id, payment.Amount, $"Reversal: deleted payment #{id}");
+
             return Result<bool>.Success(true);
         }
 
