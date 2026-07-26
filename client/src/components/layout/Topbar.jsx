@@ -1,11 +1,13 @@
-import { useState } from 'react'
-import { Menu, LogOut, User } from 'lucide-react'
-import { useAuthStore } from '../../store/authStore'
+import { useState } from "react";
+import { Menu, LogOut, User, UserCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../store/authStore";
 
 export default function Topbar({ onMenuClick, title }) {
-  const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
-  const [open, setOpen] = useState(false)
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <header className="glass-panel flex items-center justify-between px-4 py-3 mb-6 sticky top-4 z-30">
@@ -29,14 +31,28 @@ export default function Topbar({ onMenuClick, title }) {
           </div>
           <div className="hidden sm:block text-left leading-tight">
             <p className="text-sm font-medium">{user?.fullName}</p>
-            <p className="text-[11px] text-[color:var(--text-muted)]">{user?.roleName || 'No role'}</p>
+            <p className="text-[11px] text-[color:var(--text-muted)]">
+              {user?.roleName || "No role"}
+            </p>
           </div>
         </button>
 
         {open && (
           <>
-            <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
+            <div
+              className="fixed inset-0 z-10"
+              onClick={() => setOpen(false)}
+            />
             <div className="absolute right-0 mt-2 w-48 glass-panel p-1.5 z-20">
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  navigate("../features/users/ProfilePage");
+                }}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              >
+                <UserCircle size={16} /> Profile
+              </button>
               <button
                 onClick={logout}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-red-500 hover:bg-red-500/10 transition-colors"
@@ -48,5 +64,5 @@ export default function Topbar({ onMenuClick, title }) {
         )}
       </div>
     </header>
-  )
+  );
 }
