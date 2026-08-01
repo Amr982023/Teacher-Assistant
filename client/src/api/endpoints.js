@@ -251,11 +251,13 @@ export const lookupsApi = {
 };
 
 export const notificationsApi = {
-  logs: (take = 100) =>
-    api.get("/notifications/logs", { params: { take } }).then((r) => r.data),
+  logs: (page = 1, pageSize = 20) =>
+    api
+      .get("/notifications/logs", { params: { page, pageSize } })
+      .then((r) => r.data),
   settings: () => api.get("/notifications/settings").then((r) => r.data),
   updateSetting: (key, enabled) =>
-    api.put(`/notifications/settings/${key}`, enabled).then((r) => r.data),
+    api.put(`/notifications/settings/${key}`, { enabled }).then((r) => r.data),
   send: (payload) =>
     api.post("/notifications/send", payload).then((r) => r.data),
 };

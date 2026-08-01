@@ -120,6 +120,10 @@ export default function ExamsPage() {
   const [resultForm, setResultForm] = useState(EMPTY_RESULT_FORM);
   const [editingResultId, setEditingResultId] = useState(null);
 
+  // per-row / per-exam notify in-flight tracking
+  const [notifyingResult, setNotifyingResult] = useState(null); // `${resultId}-${channel}` while in flight
+  const [notifyingAll, setNotifyingAll] = useState(null); // 'email' | 'whatsapp' | null
+
   // overall ranking tab
   const [rankGroupId, setRankGroupId] = useState("");
   const [rankExamId, setRankExamId] = useState("");
@@ -289,18 +293,22 @@ export default function ExamsPage() {
   }
 
   async function notifyOne(resultId, channel) {
+    const key = `${resultId}-${channel}`;
+    setNotifyingResult(key);
     try {
       await examResultsApi.publishNotify(resultId, {
         sendEmail: channel === "email",
         sendWhatsApp: channel === "whatsapp",
       });
-      alert(`Notification sent via ${channel}.`);
     } catch (err) {
       alert(apiErrorMessage(err));
+    } finally {
+      setNotifyingResult(null);
     }
   }
 
   async function notifyAll(channel) {
+    setNotifyingAll(channel);
     try {
       const res = await examResultsApi.notifyExam(resultsOpen.id, {
         sendEmail: channel === "email",
@@ -309,6 +317,8 @@ export default function ExamsPage() {
       alert(`Notified ${res.notified} student(s) via ${channel}.`);
     } catch (err) {
       alert(apiErrorMessage(err));
+    } finally {
+      setNotifyingAll(null);
     }
   }
 
@@ -636,17 +646,21 @@ export default function ExamsPage() {
                 size="sm"
                 icon={Mail}
                 variant="ghost"
+                disabled={notifyingAll !== null}
                 onClick={() => notifyAll("email")}
               >
-                Notify all (email)
+                {notifyingAll === "email" ? "Sending…" : "Notify all (email)"}
               </Button>
               <Button
                 size="sm"
                 icon={MessageCircle}
                 variant="ghost"
+                disabled={notifyingAll !== null}
                 onClick={() => notifyAll("whatsapp")}
               >
-                Notify all (WhatsApp)
+                {notifyingAll === "whatsapp"
+                  ? "Sending…"
+                  : "Notify all (WhatsApp)"}
               </Button>
             </div>
           </div>
@@ -698,15 +712,17 @@ export default function ExamsPage() {
                         )}
                         <button
                           title="Email"
+                          disabled={notifyingResult === `${r.id}-email`}
                           onClick={() => notifyOne(r.id, "email")}
-                          className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10"
+                          className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"
                         >
                           <Mail size={13} />
                         </button>
                         <button
                           title="WhatsApp"
+                          disabled={notifyingResult === `${r.id}-whatsapp`}
                           onClick={() => notifyOne(r.id, "whatsapp")}
-                          className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10"
+                          className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"
                         >
                           <MessageCircle size={13} />
                         </button>

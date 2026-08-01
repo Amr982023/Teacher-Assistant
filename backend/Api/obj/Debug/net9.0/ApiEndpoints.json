@@ -1282,7 +1282,12 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "take",
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
         "Type": "System.Int32",
         "IsRequired": false
       }
@@ -1329,8 +1334,8 @@
         "IsRequired": true
       },
       {
-        "Name": "enabled",
-        "Type": "System.Boolean",
+        "Name": "request",
+        "Type": "Application.DTOs.UpdateNotificationSettingRequest",
         "IsRequired": true
       }
     ],

@@ -26,6 +26,8 @@ namespace Application.ServicesInterfaces
 
         Task<IEnumerable<NotificationSettingDto>> GetSettingsAsync();
         Task UpdateSettingAsync(string key, bool enabled);
-        Task<IEnumerable<NotificationLogDto>> GetLogsAsync(int take = 100);
+        Task<PagedResultDto<NotificationLogDto>> GetLogsAsync(int page = 1, int pageSize = 20);
+
+
     }
 }

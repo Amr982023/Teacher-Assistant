@@ -2109,12 +2109,21 @@
         ],
         "parameters": [
           {
-            "name": "take",
+            "name": "page",
             "in": "query",
             "schema": {
               "type": "integer",
               "format": "int32",
-              "default": 100
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
             }
           }
         ],
@@ -2156,17 +2165,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "boolean"
+                "$ref": "#/components/schemas/UpdateNotificationSettingRequest"
               }
             },
             "text/json": {
               "schema": {
-                "type": "boolean"
+                "$ref": "#/components/schemas/UpdateNotificationSettingRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "type": "boolean"
+                "$ref": "#/components/schemas/UpdateNotificationSettingRequest"
               }
             }
           }
@@ -3567,6 +3576,15 @@
             "format": "int32"
           },
           "exceptFullMark": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateNotificationSettingRequest": {
+        "type": "object",
+        "properties": {
+          "enabled": {
             "type": "boolean"
           }
         },

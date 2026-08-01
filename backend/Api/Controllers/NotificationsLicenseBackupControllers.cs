@@ -15,7 +15,8 @@ namespace Api.Controllers
 
         [HttpGet("logs")]
         [RequirePermission(Permissions.ViewNotifications)]
-        public async Task<IActionResult> GetLogs([FromQuery] int take = 100) => Ok(await _notifications.GetLogsAsync(take));
+        public async Task<IActionResult> GetLogs([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
+            => Ok(await _notifications.GetLogsAsync(page, pageSize));
 
         [HttpGet("settings")]
         [RequirePermission(Permissions.ManageNotificationSettings)]
@@ -23,9 +24,9 @@ namespace Api.Controllers
 
         [HttpPut("settings/{key}")]
         [RequirePermission(Permissions.ManageNotificationSettings)]
-        public async Task<IActionResult> UpdateSetting(string key, [FromBody] bool enabled)
+        public async Task<IActionResult> UpdateSetting(string key, [FromBody] UpdateNotificationSettingRequest request)
         {
-            await _notifications.UpdateSettingAsync(key, enabled);
+            await _notifications.UpdateSettingAsync(key, request.Enabled);
             return Ok();
         }
 
@@ -37,7 +38,6 @@ namespace Api.Controllers
             return Ok();
         }
     }
-
     [Route("api/license")]
     public class LicenseController : ApiControllerBase
     {

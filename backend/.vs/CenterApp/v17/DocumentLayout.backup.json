@@ -3,12 +3,48 @@
   "WorkspaceRootPath": "E:\\Novexus Solution\\TeacherAssistant\\backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\dependencyinjection\\applicationservicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\dependencyinjection\\applicationservicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|e:\\novexus solution\\teacherassistant\\backend\\api\\controllers\\paymentsandmisccontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|solutionrelative:api\\controllers\\paymentsandmisccontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\dtos\\notificationdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\dtos\\notificationdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|e:\\novexus solution\\teacherassistant\\backend\\api\\controllers\\notificationslicensebackupcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|solutionrelative:api\\controllers\\notificationslicensebackupcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\servicesinterfaces\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\servicesinterfaces\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\centerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\centerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\configurations\\notificationsettingconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\configurations\\notificationsettingconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|e:\\novexus solution\\teacherassistant\\backend\\domain\\models\\notificationsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|solutionrelative:domain\\models\\notificationsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\dependencyinjection\\applicationservicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\dependencyinjection\\applicationservicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\repository\\deductionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -29,10 +65,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|e:\\novexus solution\\teacherassistant\\backend\\domain\\common\\roles\\userpermission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|solutionrelative:domain\\common\\roles\\userpermission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\centerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\centerdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\configurations\\cashtransactionconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -247,20 +279,12 @@
       "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\servicesinterfaces\\ipaymentsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\servicesinterfaces\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\servicesinterfaces\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\servicesinterfaces\\iexamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\servicesinterfaces\\iexamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\servicesinterfaces\\iattendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|solutionrelative:application\\servicesinterfaces\\iattendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|e:\\novexus solution\\teacherassistant\\backend\\api\\controllers\\paymentsandmisccontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BFC75913-2D9A-4AE8-9DF5-9591E50A5A0A}|Api\\Api.csproj|solutionrelative:api\\controllers\\paymentsandmisccontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B7B16118-2404-4DD0-AC27-FB55AC66BD24}|Application\\Application.csproj|e:\\novexus solution\\teacherassistant\\backend\\application\\services\\paymentsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -289,10 +313,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|e:\\novexus solution\\teacherassistant\\backend\\domain\\models\\paymentsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{88EB8F61-6E48-4615-925E-26AAF9FD7818}|Domain\\Domain.csproj|solutionrelative:domain\\models\\paymentsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B2F3F42D-403E-4317-9905-17467BAE516A}|Infrastructure\\Infrastructure.csproj|e:\\novexus solution\\teacherassistant\\backend\\infrastructure\\configurations\\examresultsconfigurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -334,7 +354,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -346,44 +366,111 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ApplicationServiceCollectionExtensions.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
-              "RelativeDocumentMoniker": "Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
-              "RelativeToolTip": "Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "NotificationDtos.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\NotificationDtos.cs",
+              "RelativeDocumentMoniker": "Application\\DTOs\\NotificationDtos.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\NotificationDtos.cs",
+              "RelativeToolTip": "Application\\DTOs\\NotificationDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-16T12:00:17.785Z",
+              "WhenOpened": "2026-08-01T16:32:39.677Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Permissions.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\Permissions.cs",
-              "RelativeDocumentMoniker": "Domain\\Common\\Roles\\Permissions.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\Permissions.cs",
-              "RelativeToolTip": "Domain\\Common\\Roles\\Permissions.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABsAAAASAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "20260801162522_AddNotificationSettings.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20260801162522_AddNotificationSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T15:06:03.041Z"
+              "WhenOpened": "2026-08-01T16:25:23.109Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "UserPermission.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\UserPermission.cs",
-              "RelativeDocumentMoniker": "Domain\\Common\\Roles\\UserPermission.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\UserPermission.cs",
-              "RelativeToolTip": "Domain\\Common\\Roles\\UserPermission.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "NotificationSettingConfiguration.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\NotificationSettingConfiguration.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Configurations\\NotificationSettingConfiguration.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\NotificationSettingConfiguration.cs",
+              "RelativeToolTip": "Infrastructure\\Configurations\\NotificationSettingConfiguration.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAiwB0AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-16T11:51:25.96Z"
+              "WhenOpened": "2026-08-01T16:23:53.641Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "NotificationSetting.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\NotificationSetting.cs",
+              "RelativeDocumentMoniker": "Domain\\Models\\NotificationSetting.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\NotificationSetting.cs",
+              "RelativeToolTip": "Domain\\Models\\NotificationSetting.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-01T16:23:20.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PaymentsAndMiscControllers.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\PaymentsAndMiscControllers.cs",
+              "RelativeDocumentMoniker": "Api\\Controllers\\PaymentsAndMiscControllers.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\PaymentsAndMiscControllers.cs",
+              "RelativeToolTip": "Api\\Controllers\\PaymentsAndMiscControllers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T01:57:57.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PaymentService.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\PaymentService.cs",
+              "RelativeDocumentMoniker": "Application\\Services\\PaymentService.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\PaymentService.cs",
+              "RelativeToolTip": "Application\\Services\\PaymentService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAmwDQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T01:56:07.676Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NotificationsLicenseBackupControllers.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\NotificationsLicenseBackupControllers.cs",
+              "RelativeDocumentMoniker": "Api\\Controllers\\NotificationsLicenseBackupControllers.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\NotificationsLicenseBackupControllers.cs",
+              "RelativeToolTip": "Api\\Controllers\\NotificationsLicenseBackupControllers.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAqwB4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-01T16:34:25.32Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Services\\NotificationService.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Services\\NotificationService.cs",
+              "RelativeToolTip": "Infrastructure\\Services\\NotificationService.cs",
+              "ViewState": "AgIAAL0BAAAAAAAAAAAqwNQBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T15:02:46.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
               "Title": "CashTransactionRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\CashTransactionRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\CashTransactionRepository.cs",
@@ -395,19 +482,45 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PaymentService.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\PaymentService.cs",
-              "RelativeDocumentMoniker": "Application\\Services\\PaymentService.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\PaymentService.cs",
-              "RelativeToolTip": "Application\\Services\\PaymentService.cs",
-              "ViewState": "AgIAALUAAAAAAAAAAAAmwMsAAAABAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "INotificationService.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\INotificationService.cs",
+              "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\INotificationService.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\INotificationService.cs",
+              "RelativeToolTip": "Application\\ServicesInterfaces\\INotificationService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAuwA0AAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-17T01:56:07.676Z"
+              "WhenOpened": "2026-07-14T15:02:29.528Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 80,
+              "DocumentIndex": 15,
+              "Title": "UserPermission.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\UserPermission.cs",
+              "RelativeDocumentMoniker": "Domain\\Common\\Roles\\UserPermission.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\UserPermission.cs",
+              "RelativeToolTip": "Domain\\Common\\Roles\\UserPermission.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T11:51:25.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CenterDbContext.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\CenterDbContext.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\CenterDbContext.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\CenterDbContext.cs",
+              "RelativeToolTip": "Infrastructure\\CenterDbContext.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAA6wDcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T14:55:55.398Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
               "Title": "20260718132536_AddDeductionsAndCashDrawer.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Migrations\\20260718132536_AddDeductionsAndCashDrawer.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20260718132536_AddDeductionsAndCashDrawer.cs",
@@ -419,19 +532,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "CenterDbContext.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\CenterDbContext.cs",
-              "RelativeDocumentMoniker": "Infrastructure\\CenterDbContext.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\CenterDbContext.cs",
-              "RelativeToolTip": "Infrastructure\\CenterDbContext.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAywDkAAAAxAAAAAAAAAA==",
+              "DocumentIndex": 14,
+              "Title": "Permissions.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\Permissions.cs",
+              "RelativeDocumentMoniker": "Domain\\Common\\Roles\\Permissions.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\Roles\\Permissions.cs",
+              "RelativeToolTip": "Domain\\Common\\Roles\\Permissions.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABsAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T14:55:55.398Z"
+              "WhenOpened": "2026-07-14T15:06:03.041Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
+              "Title": "ApplicationServiceCollectionExtensions.cs",
+              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
+              "RelativeDocumentMoniker": "Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
+              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
+              "RelativeToolTip": "Application\\DependencyInjection\\ApplicationServiceCollectionExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T12:00:17.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "CashTransactionConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\CashTransactionConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\CashTransactionConfiguration.cs",
@@ -443,7 +568,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 12,
               "Title": "DeductionConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\DeductionConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\DeductionConfiguration.cs",
@@ -455,7 +580,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 11,
               "Title": "DeductionRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\DeductionRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\DeductionRepository.cs",
@@ -467,7 +592,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 20,
               "Title": "IDeductionRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IDeductionRepository.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IDeductionRepository.cs",
@@ -479,7 +604,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 19,
               "Title": "ICashTransactionRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\ICashTransactionRepository.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\ICashTransactionRepository.cs",
@@ -491,7 +616,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 21,
               "Title": "DashboardController.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\DashboardController.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\DashboardController.cs",
@@ -503,7 +628,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 18,
               "Title": "IUnitOfWork.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\UOW\\IUnitOfWork.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\UOW\\IUnitOfWork.cs",
@@ -515,7 +640,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 17,
               "Title": "UnitOfWork.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\UOW\\UnitOfWork.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\UOW\\UnitOfWork.cs",
@@ -527,7 +652,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 22,
               "Title": "Cashdrawercontroller.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\Cashdrawercontroller.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\Cashdrawercontroller.cs",
@@ -539,7 +664,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 23,
               "Title": "Deductionscontroller.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\Deductionscontroller.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\Deductionscontroller.cs",
@@ -551,7 +676,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 24,
               "Title": "Deductionservice.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\Deductionservice.cs",
               "RelativeDocumentMoniker": "Application\\Services\\Deductionservice.cs",
@@ -563,7 +688,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 25,
               "Title": "CashDrawerService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\CashDrawerService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\CashDrawerService.cs",
@@ -575,7 +700,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 26,
               "Title": "ICashDrawerService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\ICashDrawerService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\ICashDrawerService.cs",
@@ -587,7 +712,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 27,
               "Title": "IDeductionService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IDeductionService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IDeductionService.cs",
@@ -599,7 +724,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 28,
               "Title": "Deductionandcashdrawerdtos.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\Deductionandcashdrawerdtos.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\Deductionandcashdrawerdtos.cs",
@@ -611,7 +736,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 29,
               "Title": "CashTransaction.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\CashTransaction.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\CashTransaction.cs",
@@ -623,7 +748,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 30,
               "Title": "Deduction.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\Deduction.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Deduction.cs",
@@ -635,7 +760,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 45,
               "Title": "GenericRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\Generic\\GenericRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\Generic\\GenericRepository.cs",
@@ -647,7 +772,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 38,
               "Title": "Group.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\Group.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Group.cs",
@@ -659,7 +784,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 36,
               "Title": "StudentGroupAggregation.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\StudentGroupAggregation.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\StudentGroupAggregation.cs",
@@ -671,7 +796,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 35,
               "Title": "GroupsController.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\GroupsController.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\GroupsController.cs",
@@ -683,7 +808,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 32,
               "Title": "IExamResultService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IExamResultService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IExamResultService.cs",
@@ -695,7 +820,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 33,
               "Title": "ExamDtos.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\ExamDtos.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\ExamDtos.cs",
@@ -707,7 +832,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 31,
               "Title": "ExamResultService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\ExamResultService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\ExamResultService.cs",
@@ -719,7 +844,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 34,
               "Title": "ExamService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\ExamService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\ExamService.cs",
@@ -731,7 +856,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 39,
               "Title": "ExamResult.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\ExamResult.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\ExamResult.cs",
@@ -743,7 +868,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 37,
               "Title": "Exam.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\Exam.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Exam.cs",
@@ -755,7 +880,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 40,
               "Title": "ExamStatusService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\ExamStatusService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\ExamStatusService.cs",
@@ -767,7 +892,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 41,
               "Title": "ExamsControllers.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\ExamsControllers.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\ExamsControllers.cs",
@@ -779,7 +904,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 42,
               "Title": "AttendanceService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\AttendanceService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\AttendanceService.cs",
@@ -791,7 +916,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 44,
               "Title": "IAttendanceRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IAttendanceRepository.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IAttendanceRepository.cs",
@@ -803,7 +928,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 43,
               "Title": "AttendanceRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\AttendanceRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\AttendanceRepository.cs",
@@ -815,7 +940,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 46,
               "Title": "IGeneric.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Generic\\IGeneric.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Generic\\IGeneric.cs",
@@ -827,7 +952,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 47,
               "Title": "AttendanceRecord.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\AttendanceRecord.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\AttendanceRecord.cs",
@@ -839,7 +964,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 48,
               "Title": "AttendanceController.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\AttendanceController.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\AttendanceController.cs",
@@ -851,7 +976,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 49,
               "Title": "StudentGroupAggregationConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\StudentGroupAggregationConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\StudentGroupAggregationConfiguration.cs",
@@ -863,7 +988,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 50,
               "Title": "GroupConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\GroupConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\GroupConfiguration.cs",
@@ -875,7 +1000,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 51,
               "Title": "GroupService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\GroupService.cs",
               "RelativeDocumentMoniker": "Application\\Services\\GroupService.cs",
@@ -887,7 +1012,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 52,
               "Title": "LookupsController.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\LookupsController.cs",
               "RelativeDocumentMoniker": "Api\\Controllers\\LookupsController.cs",
@@ -899,7 +1024,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 58,
               "Title": "IGroupService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IGroupService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IGroupService.cs",
@@ -911,7 +1036,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 57,
               "Title": "IStudentGroupAggregationService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IStudentGroupAggregationService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IStudentGroupAggregationService.cs",
@@ -923,7 +1048,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 56,
               "Title": "IStudentGroupAggregationRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IStudentGroupAggregationRepository.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IStudentGroupAggregationRepository.cs",
@@ -935,7 +1060,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 53,
               "Title": "PaymentConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\PaymentConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\PaymentConfiguration.cs",
@@ -947,7 +1072,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 54,
               "Title": "Payment.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\Payment.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Payment.cs",
@@ -959,7 +1084,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 55,
               "Title": "StudentGroupAggregationRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\StudentGroupAggregationRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\StudentGroupAggregationRepository.cs",
@@ -971,7 +1096,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 59,
               "Title": "IGroup.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IGroup.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IGroup.cs",
@@ -983,7 +1108,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 61,
               "Title": "IPayment.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IPayment.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IPayment.cs",
@@ -995,7 +1120,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 62,
               "Title": "IPaymentService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IPaymentService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IPaymentService.cs",
@@ -1007,7 +1132,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 63,
               "Title": "IExam.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IExam.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IExam.cs",
@@ -1019,7 +1144,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 66,
               "Title": "IExamResult.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IExamResult.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IExamResult.cs",
@@ -1031,7 +1156,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 65,
               "Title": "ExamResultRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\ExamResultRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\ExamResultRepository.cs",
@@ -1043,7 +1168,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 60,
               "Title": "PaymentRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\PaymentRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\PaymentRepository.cs",
@@ -1055,7 +1180,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 64,
               "Title": "ExamRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\ExamRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\ExamRepository.cs",
@@ -1067,7 +1192,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 67,
               "Title": "IExamStatusService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IExamStatusService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IExamStatusService.cs",
@@ -1079,19 +1204,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
-              "Title": "INotificationService.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\INotificationService.cs",
-              "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\INotificationService.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\INotificationService.cs",
-              "RelativeToolTip": "Application\\ServicesInterfaces\\INotificationService.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAAwBEAAABaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T15:02:29.528Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 69,
               "Title": "IExamService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IExamService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IExamService.cs",
@@ -1103,7 +1216,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 70,
               "Title": "IAttendanceService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IAttendanceService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IAttendanceService.cs",
@@ -1115,19 +1228,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
-              "Title": "PaymentsAndMiscControllers.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\PaymentsAndMiscControllers.cs",
-              "RelativeDocumentMoniker": "Api\\Controllers\\PaymentsAndMiscControllers.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Api\\Controllers\\PaymentsAndMiscControllers.cs",
-              "RelativeToolTip": "Api\\Controllers\\PaymentsAndMiscControllers.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAIBJwGcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-17T01:57:57.619Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 68,
               "Title": "IPaymentSettingsService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\ServicesInterfaces\\IPaymentSettingsService.cs",
               "RelativeDocumentMoniker": "Application\\ServicesInterfaces\\IPaymentSettingsService.cs",
@@ -1139,7 +1240,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 71,
               "Title": "Paymentsettingsservice.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\Services\\Paymentsettingsservice.cs",
               "RelativeDocumentMoniker": "Application\\Services\\Paymentsettingsservice.cs",
@@ -1151,7 +1252,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 72,
               "Title": "PaymentDtos.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\PaymentDtos.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\PaymentDtos.cs",
@@ -1163,7 +1264,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 74,
               "Title": "IPaymentSettingsRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Interfaces\\Repos\\IPaymentSettingsRepository.cs",
               "RelativeDocumentMoniker": "Domain\\Interfaces\\Repos\\IPaymentSettingsRepository.cs",
@@ -1175,7 +1276,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 73,
               "Title": "Paymentsettingsrepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\Paymentsettingsrepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\Paymentsettingsrepository.cs",
@@ -1187,7 +1288,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 76,
               "Title": "Paymentsettingsconfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\Paymentsettingsconfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\Paymentsettingsconfiguration.cs",
@@ -1199,7 +1300,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 75,
               "Title": "GroupRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\GroupRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\GroupRepository.cs",
@@ -1211,7 +1312,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 77,
               "Title": "Paymentsettings.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Models\\Paymentsettings.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Paymentsettings.cs",
@@ -1223,19 +1324,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
-              "Title": "NotificationService.cs",
-              "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Services\\NotificationService.cs",
-              "RelativeDocumentMoniker": "Infrastructure\\Services\\NotificationService.cs",
-              "ToolTip": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Services\\NotificationService.cs",
-              "RelativeToolTip": "Infrastructure\\Services\\NotificationService.cs",
-              "ViewState": "AgIAAKcBAAAAAAAAAAA2wL0BAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T15:02:46.146Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 78,
               "Title": "ExamResultsConfigurations.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\ExamResultsConfigurations.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\ExamResultsConfigurations.cs",
@@ -1247,7 +1336,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 74,
+              "DocumentIndex": 79,
               "Title": "ExamConfiguration.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Configurations\\ExamConfiguration.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Configurations\\ExamConfiguration.cs",
@@ -1259,7 +1348,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 75,
+              "DocumentIndex": 80,
               "Title": "EmailService.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\Email\\EmailService.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\Email\\EmailService.cs",
@@ -1271,7 +1360,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 76,
+              "DocumentIndex": 81,
               "Title": "ClassSessionRepository.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Repository\\ClassSessionRepository.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Repository\\ClassSessionRepository.cs",
@@ -1283,7 +1372,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 79,
+              "DocumentIndex": 84,
               "Title": "20260714163858_AddAttendance.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Migrations\\20260714163858_AddAttendance.cs",
               "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20260714163858_AddAttendance.cs",
@@ -1295,7 +1384,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 77,
+              "DocumentIndex": 82,
               "Title": "AttendanceDtos.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Application\\DTOs\\AttendanceDtos.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\AttendanceDtos.cs",
@@ -1307,7 +1396,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 78,
+              "DocumentIndex": 83,
               "Title": "AttendanceStatus.cs",
               "DocumentMoniker": "E:\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Common\\AttendanceStatus.cs",
               "RelativeDocumentMoniker": "Domain\\Common\\AttendanceStatus.cs",

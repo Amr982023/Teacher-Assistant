@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Plus, Send } from "lucide-react";
+import { Plus, Send, Mail, MessageCircle } from "lucide-react";
 import { paymentsApi, groupsApi } from "../../api/endpoints";
 import { apiErrorMessage } from "../../api/client";
 import DataTable from "../../components/ui/DataTable";
@@ -27,8 +27,8 @@ export default function PaymentsPage() {
   const [dueInfo, setDueInfo] = useState(null);
   const [form, setForm] = useState({ amount: "", comment: "" });
   const [error, setError] = useState("");
+  const [notifying, setNotifying] = useState(null); // `${paymentId}-${channel}` while in flight
 
-  // Year changes -> reload active groups for that year
   useEffect(() => {
     setSelectedGroup("");
     setSelectedStudent("");
@@ -37,7 +37,6 @@ export default function PaymentsPage() {
     groupsApi.list({ isActive: true, year }).then(setGroups);
   }, [year]);
 
-  // Group changes -> reload its enrolled students
   useEffect(() => {
     setSelectedStudent("");
     setPayments([]);
@@ -111,6 +110,21 @@ export default function PaymentsPage() {
     }
   }
 
+  async function handleRowNotify(paymentId, channel) {
+    const key = `${paymentId}-${channel}`;
+    setNotifying(key);
+    try {
+      await paymentsApi.notify(paymentId, {
+        sendEmail: channel === "email",
+        sendWhatsApp: channel === "whatsapp",
+      });
+    } catch (err) {
+      alert(apiErrorMessage(err));
+    } finally {
+      setNotifying(null);
+    }
+  }
+
   const columns = [
     {
       key: "amount",
@@ -128,6 +142,34 @@ export default function PaymentsPage() {
       key: "dateTime",
       header: "Recorded on",
       render: (r) => new Date(r.dateTime).toLocaleString(),
+    },
+    {
+      key: "actions",
+      header: "Notify",
+      render: (r) => (
+        <div className="flex gap-1.5">
+          <Button
+            type="button"
+            variant="ghost"
+            icon={Mail}
+            disabled={notifying === `${r.id}-email`}
+            onClick={() => handleRowNotify(r.id, "email")}
+            title="Send via Email"
+          >
+            {notifying === `${r.id}-email` ? "…" : ""}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            icon={MessageCircle}
+            disabled={notifying === `${r.id}-whatsapp`}
+            onClick={() => handleRowNotify(r.id, "whatsapp")}
+            title="Send via WhatsApp"
+          >
+            {notifying === `${r.id}-whatsapp` ? "…" : ""}
+          </Button>
+        </div>
+      ),
     },
   ];
 

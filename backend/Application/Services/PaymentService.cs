@@ -21,7 +21,7 @@ namespace Application.Services
         }
 
         public async Task<Result<Payment>> CreateAsync(
-            int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null)
+     int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null)
         {
             var student = await _uow.Students.GetByIdAsync(studentId);
             if (student is null)
@@ -33,13 +33,19 @@ namespace Application.Services
             if (user is null)
                 return Result<Payment>.Failure("User (cashier) not found.");
 
+            // NEW: block a duplicate payment for the same student/group/year/month
+            var studentPayments = await _uow.Payments.GetByStudentAsync(studentId);
+            var alreadyPaid = studentPayments.Any(p =>
+                p.Group.Id == groupId && p.Year == year && p.Month == month);
+            if (alreadyPaid)
+                return Result<Payment>.Failure($"A payment for {student.FirstName} {student.LastName} in this group for {month}/{year} already exists.");
+
             var result = Payment.Create(student, group, user, amount, year, month, comment);
             if (!result.IsSuccess)
                 return Result<Payment>.Failure(result.ErrorMessage!);
             await _uow.Payments.AddAsync(result.Value!);
             await _uow.SaveChangesAsync();
 
-            // Every payment adds cash to the drawer.
             await _cashDrawer.RecordPaymentAsync(
                 result.Value!.Id, amount, $"Payment from {student.FirstName} {student.LastName}");
 

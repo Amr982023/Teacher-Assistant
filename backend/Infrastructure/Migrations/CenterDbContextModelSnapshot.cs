@@ -424,6 +424,72 @@ namespace Infrastructure.Migrations
                     b.ToTable("NotificationLogs", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Models.NotificationSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Key")
+                        .IsUnique();
+
+                    b.ToTable("NotificationSettings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DisplayName = "Payment Received",
+                            Enabled = true,
+                            Key = "payment_received"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DisplayName = "Exam Result Published",
+                            Enabled = true,
+                            Key = "exam_result"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DisplayName = "Enrollment Confirmed",
+                            Enabled = true,
+                            Key = "enrollment_confirmation"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DisplayName = "Session Cancelled",
+                            Enabled = true,
+                            Key = "session_cancelled"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DisplayName = "Attendance Marked (auto)",
+                            Enabled = true,
+                            Key = "attendance_marked"
+                        });
+                });
+
             modelBuilder.Entity("Domain.Models.Payment", b =>
                 {
                     b.Property<int>("Id")

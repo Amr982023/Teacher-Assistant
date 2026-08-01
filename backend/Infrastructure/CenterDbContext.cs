@@ -18,42 +18,32 @@ namespace Infrastructure
         public DbSet<AttendanceRecord> AttendanceRecords => Set<AttendanceRecord>();
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
+        public DbSet<NotificationSetting> NotificationSettings => Set<NotificationSetting>(); // NEW
         public DbSet<Student> Students => Set<Student>();
         public DbSet<Grade> Grades => Set<Grade>();
         public DbSet<Subject> Subjects => Set<Subject>();
         public DbSet<Deduction> Deductions => Set<Deduction>();
         public DbSet<CashTransaction> CashTransactions => Set<CashTransaction>();
-
-
         public DbSet<SubjectGradeHandler> SubjectGradeHandlers => Set<SubjectGradeHandler>();
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<GroupSchedule> GroupSchedules => Set<GroupSchedule>();
         public DbSet<ClassSession> ClassSessions => Set<ClassSession>();
-
-       
         public DbSet<StudentRegistration> StudentRegistrations => Set<StudentRegistration>();
         public DbSet<StudentGroupAggregation> StudentGroupAggregations => Set<StudentGroupAggregation>();
         public DbSet<Payment> Payments => Set<Payment>();
-
-      
         public DbSet<Exam> Exams => Set<Exam>();
         public DbSet<ExamResult> ExamResults => Set<ExamResult>();
         public DbSet<ExamStatus> ExamStatuses => Set<ExamStatus>();
-
-     
         public DbSet<Message> Messages => Set<Message>();
         public DbSet<MessageType> MessageTypes => Set<MessageType>();
-
         public DbSet<SessionStatus> SessionStatuses => Set<SessionStatus>();
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Student>().Navigation(s => s.Registrations).UsePropertyAccessMode(PropertyAccessMode.Field);
             modelBuilder.Entity<Group>().Ignore(g => g.SubjectGrade);
-
             modelBuilder.Entity<AttendanceRecord>(e =>
             {
-                e.HasIndex("StudentId", "ClassSessionId").IsUnique(); // one record per student per session
+                e.HasIndex("StudentId", "ClassSessionId").IsUnique();
             });
             foreach (var fk in modelBuilder.Model
             .GetEntityTypes()
@@ -63,6 +53,5 @@ namespace Infrastructure
             }
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CenterDbContext).Assembly);
         }
-       
     }
 }

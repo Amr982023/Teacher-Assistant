@@ -67,10 +67,10 @@ namespace Infrastructure.Services
         // Attendance
         // ===================================================================
 
-        // Single, automatic — fired in the background (email only) when a student is marked present
         public async Task SendAttendanceMarkedAsync(int attendanceRecordId)
         {
-            if (!IsEnabled("attendance_marked")) return;
+            // Email-only by design already, so the DB toggle fully gates it.
+            if (!await IsEnabledAsync("attendance_marked")) return;
 
             var record = await _db.AttendanceRecords
                 .Include(a => a.Student)
@@ -78,7 +78,7 @@ namespace Infrastructure.Services
                 .FirstOrDefaultAsync(a => a.Id == attendanceRecordId);
 
             if (record?.Student is null || record.MarkedAt is null) return;
-            if (string.IsNullOrWhiteSpace(record.Student.Email)) return; // no email on file — nothing to send
+            if (string.IsNullOrWhiteSpace(record.Student.Email)) return;
 
             var message = AttendanceMarkedMessage(record.Student, record.ClassSession, record.MarkedAt.Value);
             var status = "SENT";
@@ -98,7 +98,6 @@ namespace Infrastructure.Services
             await WriteLogAsync(record.Student.Id, "attendance_marked", "EMAIL", status, message);
         }
 
-        // Bulk — "notify absent parents" — email and/or WhatsApp, driven by the caller's flags
         public async Task<NotifyResultDto> SendAbsenceNotifyAsync(
             ClassSession session, IEnumerable<AttendanceRecord> absentRecords, bool sendEmail, bool sendWhatsApp)
         {
@@ -162,7 +161,6 @@ namespace Infrastructure.Services
             return new NotifyResultDto(sent, skipped, failed);
         }
 
-        // Bulk — "notify present parents" — email and/or WhatsApp, driven by the caller's flags
         public async Task<NotifyResultDto> SendAttendanceNotifyAllAsync(
             ClassSession session, IEnumerable<AttendanceRecord> presentRecords, bool sendEmail, bool sendWhatsApp)
         {
@@ -250,21 +248,26 @@ namespace Infrastructure.Services
 
         // ===================================================================
         // Event-triggered sends
+        // The "Automatic events" DB toggle now only gates the EMAIL leg.
+        // WhatsApp for these events is unaffected by the toggle and follows
+        // whatever sendWhatsApp the caller passes in.
         // ===================================================================
 
         public async Task SendPaymentReceivedAsync(int paymentId, bool sendEmail = true, bool sendWhatsApp = true)
         {
-            if (!IsEnabled("payment_received")) return;
+            var emailAllowed = sendEmail && await IsEnabledAsync("payment_received");
+            if (!emailAllowed && !sendWhatsApp) return;
 
             var payment = await _db.Payments.Include(p => p.Student).FirstOrDefaultAsync(p => p.Id == paymentId);
             if (payment?.Student is null) return;
 
-            await DeliverAsync(payment.Student, PaymentReceivedMessage(payment.Student, payment), "payment_received", sendEmail, sendWhatsApp);
+            await DeliverAsync(payment.Student, PaymentReceivedMessage(payment.Student, payment), "payment_received", emailAllowed, sendWhatsApp);
         }
 
         public async Task SendExamResultPublishedAsync(int examResultId, bool sendEmail = true, bool sendWhatsApp = true)
         {
-            if (!IsEnabled("exam_result")) return;
+            var emailAllowed = sendEmail && await IsEnabledAsync("exam_result");
+            if (!emailAllowed && !sendWhatsApp) return;
 
             var result = await _db.ExamResults
                 .Include(r => r.Student)
@@ -272,23 +275,25 @@ namespace Infrastructure.Services
                 .FirstOrDefaultAsync(r => r.Id == examResultId);
             if (result?.Student is null || result.Exam is null) return;
 
-            await DeliverAsync(result.Student, ExamResultMessage(result.Student, result.Exam, result), "exam_result", sendEmail, sendWhatsApp);
+            await DeliverAsync(result.Student, ExamResultMessage(result.Student, result.Exam, result), "exam_result", emailAllowed, sendWhatsApp);
         }
 
         public async Task SendEnrollmentConfirmedAsync(int studentId, int groupId, bool sendEmail = true, bool sendWhatsApp = true)
         {
-            if (!IsEnabled("enrollment_confirmation")) return;
+            var emailAllowed = sendEmail && await IsEnabledAsync("enrollment_confirmation");
+            if (!emailAllowed && !sendWhatsApp) return;
 
             var student = await _uow.Students.GetByIdAsync(studentId);
             var group = await _uow.Groups.GetByIdAsync(groupId);
             if (student is null || group is null) return;
 
-            await DeliverAsync(student, EnrollmentConfirmedMessage(student, group), "enrollment_confirmation", sendEmail, sendWhatsApp);
+            await DeliverAsync(student, EnrollmentConfirmedMessage(student, group), "enrollment_confirmation", emailAllowed, sendWhatsApp);
         }
 
         public async Task SendSessionCancelledAsync(int sessionId, bool sendEmail = true, bool sendWhatsApp = true)
         {
-            if (!IsEnabled("session_cancelled")) return;
+            var emailAllowed = sendEmail && await IsEnabledAsync("session_cancelled");
+            if (!emailAllowed && !sendWhatsApp) return;
 
             var session = await _db.ClassSessions.Include(s => s.Group).FirstOrDefaultAsync(s => s.Id == sessionId);
             if (session?.Group is null) return;
@@ -299,12 +304,13 @@ namespace Infrastructure.Services
                 var student = await _uow.Students.GetByIdAsync(link.StudentId);
                 if (student is null) continue;
                 await DeliverAsync(student, SessionCancelledMessage(session.Group, session.SessionDateTime),
-                    "session_cancelled", sendEmail, sendWhatsApp);
+                    "session_cancelled", emailAllowed, sendWhatsApp);
             }
         }
 
         public async Task SendCustomAsync(SendCustomNotificationRequest request)
         {
+            // Custom broadcasts are explicit, not "automatic events" — not gated by the settings table.
             if (string.IsNullOrWhiteSpace(request.Message))
             {
                 _logger.LogWarning("[Notification] SendCustomAsync called with empty message.");
@@ -350,7 +356,7 @@ namespace Infrastructure.Services
         }
 
         // ===================================================================
-        // Delivery — e-mail first, then WhatsApp
+        // Delivery
         // ===================================================================
 
         private async Task DeliverAsync(Student student, string message, string eventType, bool sendEmail, bool sendWhatsApp)
@@ -405,33 +411,42 @@ namespace Infrastructure.Services
         // Settings / Logs
         // ===================================================================
 
-        public Task<IEnumerable<NotificationSettingDto>> GetSettingsAsync()
+        public async Task<IEnumerable<NotificationSettingDto>> GetSettingsAsync()
         {
-            var keys = new[]
-            {
-                ("payment_received", "Payment Received"),
-                ("exam_result", "Exam Result Published"),
-                ("enrollment_confirmation", "Enrollment Confirmed"),
-                ("session_cancelled", "Session Cancelled"),
-                ("attendance_marked", "Attendance Marked (auto)"),
-            };
-
-            return Task.FromResult(keys.Select(k => new NotificationSettingDto(k.Item1, k.Item2, IsEnabled(k.Item1))));
+            var settings = await _db.NotificationSettings.AsNoTracking().OrderBy(s => s.Id).ToListAsync();
+            return settings.Select(s => new NotificationSettingDto(s.Key, s.DisplayName, s.Enabled));
         }
 
-        public Task UpdateSettingAsync(string key, bool enabled) => Task.CompletedTask;
-
-        public async Task<IEnumerable<NotificationLogDto>> GetLogsAsync(int take = 100)
+        public async Task UpdateSettingAsync(string key, bool enabled)
         {
-            return await _db.NotificationLogs
+            var setting = await _db.NotificationSettings.FirstOrDefaultAsync(s => s.Key == key);
+            if (setting is null) return;
+            setting.SetEnabled(enabled);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task<PagedResultDto<NotificationLogDto>> GetLogsAsync(int page = 1, int pageSize = 20)
+        {
+            page = page < 1 ? 1 : page;
+            pageSize = pageSize is < 1 or > 200 ? 20 : pageSize;
+
+            var query = _db.NotificationLogs
                 .Include(l => l.Student)
-                .OrderByDescending(l => l.CreatedAt)
-                .Take(take)
+                .OrderByDescending(l => l.CreatedAt);
+
+            var totalCount = await query.CountAsync();
+
+            var items = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(l => new NotificationLogDto(
                     l.Id, l.StudentId, l.Student != null ? l.Student.FullName : null,
                     l.EventType, l.Channel, l.Status, l.CreatedAt))
                 .ToListAsync();
+
+            return new PagedResultDto<NotificationLogDto>(items, totalCount, page, pageSize);
         }
+
         public async Task<int> SendExamResultsBulkAsync(int examId, bool sendEmail, bool sendWhatsApp)
         {
             var resultIds = await _db.ExamResults
@@ -444,10 +459,11 @@ namespace Infrastructure.Services
 
             return resultIds.Count;
         }
-        private bool IsEnabled(string key)
+
+        private async Task<bool> IsEnabledAsync(string key)
         {
-            var raw = _config[$"NotificationSettings:{key}"];
-            return raw is null || (bool.TryParse(raw, out var val) && val);
+            var setting = await _db.NotificationSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Key == key);
+            return setting?.Enabled ?? true; // default to enabled if the row is somehow missing
         }
     }
 }
