@@ -255,6 +255,12 @@ export const notificationsApi = {
     api
       .get("/notifications/logs", { params: { page, pageSize } })
       .then((r) => r.data),
+  digestSettings: () =>
+    api.get("/notifications/digest-settings").then((r) => r.data),
+  updateDigestSettings: (payload) =>
+    api.put("/notifications/digest-settings", payload).then((r) => r.data),
+  sendDigestsNow: (payload) =>
+    api.post("/notifications/digests/send-now", payload).then((r) => r.data),
   settings: () => api.get("/notifications/settings").then((r) => r.data),
   updateSetting: (key, enabled) =>
     api.put(`/notifications/settings/${key}`, { enabled }).then((r) => r.data),

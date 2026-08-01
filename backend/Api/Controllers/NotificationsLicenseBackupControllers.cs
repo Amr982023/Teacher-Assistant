@@ -37,6 +37,24 @@ namespace Api.Controllers
             await _notifications.SendCustomAsync(request);
             return Ok();
         }
+
+        [HttpGet("digest-settings")]
+        [RequirePermission(Permissions.ManageNotificationSettings)]
+        public async Task<IActionResult> GetDigestSettings() => Ok(await _notifications.GetDigestSettingAsync());
+
+        [HttpPut("digest-settings")]
+        [RequirePermission(Permissions.ManageNotificationSettings)]
+        public async Task<IActionResult> UpdateDigestSettings([FromBody] UpdateDigestSettingRequest request)
+        {
+            await _notifications.UpdateDigestSettingAsync(request);
+            return Ok();
+        }
+
+        [HttpPost("digests/send-now")]
+        [RequirePermission(Permissions.SendNotifications)]
+        public async Task<IActionResult> SendDigestsNow([FromBody] SendDigestsRequest request)
+     => Ok(await _notifications.SendDigestsNowAsync(
+         request.SendEmail, request.SendWhatsApp, request.SendTo, request.GroupId, request.StudentIds));
     }
     [Route("api/license")]
     public class LicenseController : ApiControllerBase

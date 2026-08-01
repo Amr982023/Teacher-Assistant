@@ -1275,6 +1275,48 @@
   },
   {
     "ContainingType": "Api.Controllers.NotificationsController",
+    "Method": "GetDigestSettings",
+    "RelativePath": "api/notifications/digest-settings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Api.Controllers.NotificationsController",
+    "Method": "UpdateDigestSettings",
+    "RelativePath": "api/notifications/digest-settings",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Application.DTOs.UpdateDigestSettingRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Api.Controllers.NotificationsController",
+    "Method": "SendDigestsNow",
+    "RelativePath": "api/notifications/digests/send-now",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Application.DTOs.SendDigestsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Api.Controllers.NotificationsController",
     "Method": "GetLogs",
     "RelativePath": "api/notifications/logs",
     "HttpMethod": "GET",

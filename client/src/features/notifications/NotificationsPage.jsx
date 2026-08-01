@@ -10,6 +10,15 @@ import PermissionGate from "../../components/ui/PermissionGate";
 import { PERMISSIONS } from "../../lib/permissions";
 
 const PAGE_SIZE = 20;
+const DAYS_OF_WEEK = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export default function NotificationsPage() {
   const [logs, setLogs] = useState([]);
@@ -20,14 +29,25 @@ export default function NotificationsPage() {
   const [settings, setSettings] = useState([]);
   const [groups, setGroups] = useState([]);
 
-  // "send to" form state
+  // custom message "send to" form state
   const [sendTo, setSendTo] = useState("all");
-  const [groupId, setGroupId] = useState(""); // used when sendTo === 'group'
-  const [filterGroupId, setFilterGroupId] = useState(""); // used when sendTo === 'specific', to narrow the student list
+  const [groupId, setGroupId] = useState("");
+  const [filterGroupId, setFilterGroupId] = useState("");
   const [groupStudents, setGroupStudents] = useState([]);
   const [studentId, setStudentId] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(null); // 'email' | 'whatsapp' | null
+
+  // guardian digest settings
+  const [digest, setDigest] = useState(null);
+  const [digestSending, setDigestSending] = useState(null); // 'email' | 'whatsapp' | null
+
+  // guardian digest — manual targeting (separate state from the custom message form above)
+  const [digestSendTo, setDigestSendTo] = useState("all");
+  const [digestGroupId, setDigestGroupId] = useState("");
+  const [digestFilterGroupId, setDigestFilterGroupId] = useState("");
+  const [digestGroupStudents, setDigestGroupStudents] = useState([]);
+  const [digestStudentId, setDigestStudentId] = useState("");
 
   const totalPages = Math.max(1, Math.ceil(logsTotal / PAGE_SIZE));
 
@@ -53,12 +73,21 @@ export default function NotificationsPage() {
       .catch((err) => alert(apiErrorMessage(err)));
   }
 
+  function loadDigest() {
+    notificationsApi
+      .digestSettings()
+      .then(setDigest)
+      .catch((err) => alert(apiErrorMessage(err)));
+  }
+
   useEffect(() => {
     loadLogs(1);
     loadStatic();
+    loadDigest();
   }, []);
 
-  // when sendTo mode changes, reset the dependent selections
+  // ---- custom message form handlers ----
+
   function handleSendToChange(value) {
     setSendTo(value);
     setGroupId("");
@@ -67,7 +96,6 @@ export default function NotificationsPage() {
     setStudentId("");
   }
 
-  // cascading: group chosen for "specific student" filter → load that group's students
   function handleFilterGroupChange(value) {
     setFilterGroupId(value);
     setStudentId("");
@@ -77,20 +105,10 @@ export default function NotificationsPage() {
     }
     groupsApi
       .students(value)
-      .then((data) => {
-        const normalized = (data || []).map((s) => ({
-          id: s.id ?? s.studentId ?? s.student?.id,
-          fullName:
-            s.fullName ??
-            s.studentName ??
-            s.studentFullName ??
-            s.student?.fullName ??
-            `Student #${s.id ?? s.studentId}`,
-        }));
-        setGroupStudents(normalized);
-      })
+      .then(setGroupStudents)
       .catch((err) => alert(apiErrorMessage(err)));
   }
+
   async function handleToggle(key, current) {
     try {
       await notificationsApi.updateSetting(key, !current);
@@ -124,6 +142,72 @@ export default function NotificationsPage() {
       alert(apiErrorMessage(err));
     } finally {
       setSending(null);
+    }
+  }
+
+  // ---- digest settings handlers ----
+
+  async function handleDigestFieldChange(field, value) {
+    const updated = { ...digest, [field]: value };
+    setDigest(updated);
+    try {
+      await notificationsApi.updateDigestSettings({
+        enabled: updated.enabled,
+        frequency: updated.frequency,
+        hourOfDay: Number(updated.hourOfDay),
+        dayOfWeek: updated.dayOfWeek,
+      });
+    } catch (err) {
+      alert(apiErrorMessage(err));
+    }
+  }
+
+  // ---- digest manual-targeting handlers ----
+
+  function handleDigestSendToChange(value) {
+    setDigestSendTo(value);
+    setDigestGroupId("");
+    setDigestFilterGroupId("");
+    setDigestGroupStudents([]);
+    setDigestStudentId("");
+  }
+
+  function handleDigestFilterGroupChange(value) {
+    setDigestFilterGroupId(value);
+    setDigestStudentId("");
+    if (!value) {
+      setDigestGroupStudents([]);
+      return;
+    }
+    groupsApi
+      .students(value)
+      .then(setDigestGroupStudents)
+      .catch((err) => alert(apiErrorMessage(err)));
+  }
+
+  async function handleSendDigestsNow(channel) {
+    if (digestSendTo === "group" && !digestGroupId) return;
+    if (digestSendTo === "specific" && !digestStudentId) return;
+
+    setDigestSending(channel);
+    try {
+      const res = await notificationsApi.sendDigestsNow({
+        sendEmail: channel === "email",
+        sendWhatsApp: channel === "whatsapp",
+        sendTo: digestSendTo,
+        groupId: digestSendTo === "group" ? Number(digestGroupId) : null,
+        studentIds:
+          digestSendTo === "specific" ? [Number(digestStudentId)] : null,
+      });
+      alert(
+        `Digests sent via ${channel === "email" ? "Email" : "WhatsApp"}: ${res.guardiansNotified} guardian(s), ${res.skipped} skipped, ${res.failed} failed.`,
+      );
+      loadDigest();
+      loadLogs(1);
+    } catch (err) {
+      alert(apiErrorMessage(err));
+    } finally {
+      setDigestSending(null);
     }
   }
 
@@ -167,7 +251,7 @@ export default function NotificationsPage() {
     <div>
       <PageHeader
         title="Notifications"
-        subtitle="Delivery logs, automatic-event toggles, and custom broadcasts."
+        subtitle="Delivery logs, automatic-event toggles, guardian digests, and custom broadcasts."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
@@ -283,6 +367,161 @@ export default function NotificationsPage() {
             </div>
           </Card>
         </PermissionGate>
+
+        {digest && (
+          <PermissionGate permission={PERMISSIONS.ManageNotificationSettings}>
+            <Card className="lg:col-span-3">
+              <p className="font-semibold mb-1">Guardian digest</p>
+              <p className="text-xs text-gray-500 mb-3">
+                One combined message per guardian (attendance, balance, next
+                exam) instead of one message per event. Siblings under the same
+                guardian contact are merged into a single message.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end mb-4">
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={digest.enabled}
+                    onChange={(e) =>
+                      handleDigestFieldChange("enabled", e.target.checked)
+                    }
+                  />
+                  Enabled
+                </label>
+                <Select
+                  label="Frequency"
+                  value={digest.frequency}
+                  onChange={(e) =>
+                    handleDigestFieldChange("frequency", e.target.value)
+                  }
+                >
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                </Select>
+                {digest.frequency === "Weekly" && (
+                  <Select
+                    label="Day"
+                    value={digest.dayOfWeek}
+                    onChange={(e) =>
+                      handleDigestFieldChange("dayOfWeek", e.target.value)
+                    }
+                  >
+                    {DAYS_OF_WEEK.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+                <Select
+                  label="Hour (0-23)"
+                  value={digest.hourOfDay}
+                  onChange={(e) =>
+                    handleDigestFieldChange("hourOfDay", e.target.value)
+                  }
+                >
+                  {Array.from({ length: 24 }, (_, h) => (
+                    <option key={h} value={h}>
+                      {h}:00
+                    </option>
+                  ))}
+                </Select>
+              </div>
+
+              <div className="border-t border-black/5 dark:border-white/10 pt-3">
+                <p className="text-xs font-medium mb-2">Manual send</p>
+                <div className="grid grid-cols-3 gap-2 mb-2">
+                  <Select
+                    value={digestSendTo}
+                    onChange={(e) => handleDigestSendToChange(e.target.value)}
+                  >
+                    <option value="all">All guardians</option>
+                    <option value="group">A group</option>
+                    <option value="specific">Specific student</option>
+                  </Select>
+
+                  {digestSendTo === "group" && (
+                    <Select
+                      value={digestGroupId}
+                      onChange={(e) => setDigestGroupId(e.target.value)}
+                      className="col-span-2"
+                    >
+                      <option value="">Select group</option>
+                      {groups.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+
+                  {digestSendTo === "specific" && (
+                    <Select
+                      value={digestFilterGroupId}
+                      onChange={(e) =>
+                        handleDigestFilterGroupChange(e.target.value)
+                      }
+                      className="col-span-2"
+                    >
+                      <option value="">Select group first</option>
+                      {groups.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                </div>
+
+                {digestSendTo === "specific" && digestFilterGroupId && (
+                  <Select
+                    value={digestStudentId}
+                    onChange={(e) => setDigestStudentId(e.target.value)}
+                    className="mb-2"
+                  >
+                    <option value="">Select student</option>
+                    {digestGroupStudents.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.fullName}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+
+                <div className="flex items-center justify-between mt-2">
+                  <p className="text-xs text-gray-500">
+                    {digest.lastRunAt
+                      ? `Last full run: ${new Date(digest.lastRunAt).toLocaleString()}`
+                      : "Never sent yet."}
+                  </p>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      icon={Mail}
+                      disabled={digestSending !== null}
+                      onClick={() => handleSendDigestsNow("email")}
+                    >
+                      {digestSending === "email"
+                        ? "Sending…"
+                        : "Send digests (Email)"}
+                    </Button>
+                    <Button
+                      type="button"
+                      icon={MessageCircle}
+                      disabled={digestSending !== null}
+                      onClick={() => handleSendDigestsNow("whatsapp")}
+                    >
+                      {digestSending === "whatsapp"
+                        ? "Sending…"
+                        : "Send digests (WhatsApp)"}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </PermissionGate>
+        )}
       </div>
 
       <div className="glass-panel p-2">

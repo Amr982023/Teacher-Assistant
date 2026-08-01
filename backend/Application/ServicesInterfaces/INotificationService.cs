@@ -26,6 +26,9 @@ namespace Application.ServicesInterfaces
 
         Task<IEnumerable<NotificationSettingDto>> GetSettingsAsync();
         Task UpdateSettingAsync(string key, bool enabled);
+        Task<DigestSettingDto> GetDigestSettingAsync();
+        Task UpdateDigestSettingAsync(UpdateDigestSettingRequest request);
+        Task<DigestSendResultDto> SendDigestsNowAsync(bool sendEmail, bool sendWhatsApp, string sendTo, int? groupId, List<int>? studentIds);
         Task<PagedResultDto<NotificationLogDto>> GetLogsAsync(int page = 1, int pageSize = 20);
 
 

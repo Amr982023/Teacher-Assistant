@@ -170,6 +170,44 @@ namespace Infrastructure.Migrations
                     b.ToTable("Deductions", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Models.DigestSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Frequency")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HourOfDay")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("LastRunAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DigestSettings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DayOfWeek = 0,
+                            Enabled = false,
+                            Frequency = 1,
+                            HourOfDay = 8
+                        });
+                });
+
             modelBuilder.Entity("Domain.Models.Exam", b =>
                 {
                     b.Property<int>("Id")

@@ -49,6 +49,14 @@ namespace Infrastructure.Repository
                 return false;
             }
         }
+        public async Task<IEnumerable<AttendanceRecord>> GetByStudentSinceAsync(int studentId, DateTime since)
+        {
+            return await _db.AttendanceRecords
+                .Include(a => a.ClassSession).ThenInclude(s => s.Group)
+                .Where(a => a.Student.Id == studentId && a.ClassSession.SessionDateTime >= since)
+                .OrderBy(a => a.ClassSession.SessionDateTime)
+                .ToListAsync();
+        }
 
         private static bool IsUniqueConstraintViolation(DbUpdateException ex)
         {

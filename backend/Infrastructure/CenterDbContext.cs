@@ -37,6 +37,7 @@ namespace Infrastructure
         public DbSet<Message> Messages => Set<Message>();
         public DbSet<MessageType> MessageTypes => Set<MessageType>();
         public DbSet<SessionStatus> SessionStatuses => Set<SessionStatus>();
+        public DbSet<DigestSetting> DigestSettings => Set<DigestSetting>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Student>().Navigation(s => s.Registrations).UsePropertyAccessMode(PropertyAccessMode.Field);

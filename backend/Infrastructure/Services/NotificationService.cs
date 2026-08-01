@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using Application.DTOs;
 using Application.ServicesInterfaces;
 using Application.ServicesInterfaces.Email;
 using Application.Settings;
+using Domain.Common;
+using Domain.Interfaces.Repos;
 using Domain.Interfaces.UOW;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
@@ -23,10 +26,14 @@ namespace Infrastructure.Services
         private readonly CenterSettings _center;
         private readonly IConfiguration _config;
         private readonly ILogger<NotificationService> _logger;
+        private readonly IPaymentService _payments;
 
+
+        // constructor becomes:
         public NotificationService(
             IUnitOfWork uow, CenterDbContext db, IEmailService email, IWhatsAppService whatsApp,
-            CenterSettings center, IConfiguration config, ILogger<NotificationService> logger)
+            CenterSettings center, IConfiguration config, ILogger<NotificationService> logger,
+            IPaymentService payments)
         {
             _uow = uow;
             _db = db;
@@ -35,7 +42,127 @@ namespace Infrastructure.Services
             _center = center;
             _config = config;
             _logger = logger;
+            _payments = payments;
         }
+
+
+
+        public async Task<DigestSettingDto> GetDigestSettingAsync()
+        {
+            var s = await _db.DigestSettings.AsNoTracking().FirstOrDefaultAsync();
+            return new DigestSettingDto(s?.Enabled ?? false, s?.Frequency.ToString() ?? "Weekly",
+                s?.HourOfDay ?? 8, s?.DayOfWeek.ToString() ?? "Sunday", s?.LastRunAt);
+        }
+
+        public async Task UpdateDigestSettingAsync(UpdateDigestSettingRequest request)
+        {
+            var s = await _db.DigestSettings.FirstOrDefaultAsync();
+            if (s is null) return;
+            var freq = Enum.Parse<DigestFrequency>(request.Frequency, ignoreCase: true);
+            var dow = Enum.Parse<DayOfWeek>(request.DayOfWeek, ignoreCase: true);
+            s.Update(request.Enabled, freq, request.HourOfDay, dow);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task<DigestSendResultDto> SendDigestsNowAsync(
+    bool sendEmail, bool sendWhatsApp, string sendTo, int? groupId, List<int>? studentIds)
+        {
+            if (!sendEmail && !sendWhatsApp)
+                return new DigestSendResultDto(0, 0, 0);
+
+            var setting = await _db.DigestSettings.FirstOrDefaultAsync();
+            var since = setting?.LastRunAt ?? DateTime.UtcNow.AddDays(-7); // first run defaults to a 7-day lookback
+
+            // Manual targeting — reuses the same resolution logic as SendCustomAsync.
+            IEnumerable<Student> students = sendTo?.ToLowerInvariant() switch
+            {
+                "group" when groupId.HasValue => await ResolveGroupStudentsAsync(groupId.Value),
+                "specific" when studentIds is { Count: > 0 } => await ResolveSpecificStudentsAsync(studentIds),
+                _ => await _uow.Students.GetAllAsync()
+            };
+
+            // Group the resolved students by guardian contact so siblings get ONE combined message.
+            var byGuardian = students
+                .GroupBy(s => (s.GuardianPhone ?? "", s.Email ?? ""))
+                .Where(g => !string.IsNullOrWhiteSpace(g.Key.Item1) || !string.IsNullOrWhiteSpace(g.Key.Item2));
+
+            int notified = 0, skipped = 0, failed = 0;
+
+            foreach (var group in byGuardian)
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine($"Hi,\n\nHere's your update from {_center.CenterName}:\n");
+                var anyContent = false;
+
+                foreach (var student in group)
+                {
+                    var attendance = await _uow.AttendanceRecords.GetByStudentSinceAsync(student.Id, since);
+                    var present = attendance.Count(a => a.Status == AttendanceStatus.Present);
+                    var absent = attendance.Count(a => a.Status == AttendanceStatus.Absent);
+
+                    var outstandingResult = await _payments.GetOutstandingAsync(null, null, null, true);
+                    var balance = outstandingResult.IsSuccess
+                        ? outstandingResult.Value!.Where(o => o.StudentId == student.Id).Sum(o => o.Balance)
+                        : 0m;
+
+                    var studentGroupIds = (await _uow.StudentGroupAggregations.FindAsync(a => a.StudentId == student.Id))
+                        .Select(a => a.GroupId).ToList();
+                    var upcomingExam = (await Task.WhenAll(studentGroupIds.Select(gid => _uow.Exams.GetByGroupAsync(gid))))
+                        .SelectMany(e => e)
+                        .Where(e => e.ExamDate >= DateTime.UtcNow)
+                        .OrderBy(e => e.ExamDate)
+                        .FirstOrDefault();
+
+                    if (attendance.Any() || balance > 0 || upcomingExam is not null)
+                    {
+                        anyContent = true;
+                        sb.AppendLine($"{student.FullName}:");
+                        if (attendance.Any())
+                            sb.AppendLine($"  Attendance: {present} present, {absent} absent");
+                        if (balance > 0)
+                            sb.AppendLine($"  Balance due: {balance:C}");
+                        if (upcomingExam is not null)
+                            sb.AppendLine($"  Next exam: {upcomingExam.Name} on {upcomingExam.ExamDate:dd MMM yyyy}");
+                        sb.AppendLine();
+                    }
+                }
+
+                if (!anyContent) { skipped++; continue; }
+                sb.AppendLine($"— {_center.CenterName}");
+                var message = sb.ToString();
+
+                var (phone, email) = group.Key;
+                var sentAny = false;
+
+                if (sendEmail && !string.IsNullOrWhiteSpace(email))
+                {
+                    try { await _email.SendMessageAsync(email, message); sentAny = true; }
+                    catch (Exception ex) { _logger.LogError(ex, "[Digest] Email failed → {Email}", email); failed++; }
+                }
+                if (sendWhatsApp && !string.IsNullOrWhiteSpace(phone))
+                {
+                    try { await _whatsApp.SendAsync(phone, message); sentAny = true; }
+                    catch (Exception ex) { _logger.LogError(ex, "[Digest] WhatsApp failed → {Phone}", phone); failed++; }
+                }
+
+                var firstStudentId = group.First().Id;
+                await WriteLogAsync(firstStudentId, "digest", sendEmail && sendWhatsApp ? "BOTH" : sendEmail ? "EMAIL" : "WHATSAPP",
+                    sentAny ? "SENT" : "SKIPPED", message);
+
+                if (sentAny) notified++; else skipped++;
+            }
+
+            // Only push LastRunAt forward for a full "all guardians" run — a manual/filtered
+            // send shouldn't shrink the lookback window for everyone else's next scheduled run.
+            if (setting is not null && (sendTo?.ToLowerInvariant() == "all" || string.IsNullOrWhiteSpace(sendTo)))
+            {
+                setting.MarkRun(DateTime.UtcNow);
+                await _db.SaveChangesAsync();
+            }
+
+            return new DigestSendResultDto(notified, skipped, failed);
+        }
+
 
         // ===================================================================
         // Templates

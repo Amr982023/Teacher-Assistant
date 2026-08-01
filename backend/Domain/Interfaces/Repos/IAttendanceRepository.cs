@@ -10,6 +10,7 @@ namespace Domain.Interfaces.Repos
     public interface IAttendanceRepository : IGeneric<AttendanceRecord>
     {
         Task<IEnumerable<AttendanceRecord>> GetBySessionAsync(int sessionId);
+        Task<IEnumerable<AttendanceRecord>> GetByStudentSinceAsync(int studentId, DateTime since);
         Task<AttendanceRecord?> GetByStudentAndSessionAsync(int studentId, int sessionId);
 
         // Attempts to persist a newly-created AttendanceRecord. Returns true on success.
