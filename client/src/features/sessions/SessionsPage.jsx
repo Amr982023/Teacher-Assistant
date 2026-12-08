@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Trash2, BellRing, ClipboardCheck } from "lucide-react";
+import { Plus, Trash2, BellRing, ClipboardCheck, Search } from "lucide-react";
 import { sessionsApi, groupsApi, lookupsApi } from "../../api/endpoints";
 import { apiErrorMessage } from "../../api/client";
 import DataTable from "../../components/ui/DataTable";
@@ -18,6 +18,8 @@ export default function SessionsPage() {
   const [statuses, setStatuses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
+  const [groupSearch, setGroupSearch] = useState("");
+  const [groupDropdownOpen, setGroupDropdownOpen] = useState(false);
   const [form, setForm] = useState({
     groupId: "",
     sessionNumber: 1,
@@ -25,6 +27,25 @@ export default function SessionsPage() {
     statusId: "",
   });
   const [error, setError] = useState("");
+  const filteredGroups = groups.filter((group) => {
+    const query = groupSearch.trim().toLowerCase();
+    return (
+      !query ||
+      [
+        group.name,
+        group.subjectGrade?.subject?.name,
+        group.subjectGrade?.grade?.name,
+      ]
+        .filter(Boolean)
+        .some((value) => value.toLowerCase().includes(query))
+    );
+  });
+
+  function selectGroup(group) {
+    setForm({ ...form, groupId: String(group.id) });
+    setGroupSearch(group.name);
+    setGroupDropdownOpen(false);
+  }
 
   function load() {
     setLoading(true);
@@ -45,11 +66,23 @@ export default function SessionsPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    if (!form.groupId) {
+      setError("Select a group from the list.");
+      return;
+    }
+
     try {
+      // Convert datetime-local (user's local time) to ISO string with timezone
+      // datetime-local format: "2026-12-08T20:16" represents user's local time
+      // We need to send it as an ISO string that the backend can properly interpret
+      const sessionDate = form.sessionDateTime
+        ? new Date(form.sessionDateTime).toISOString()
+        : "";
+
       await sessionsApi.create({
         groupId: Number(form.groupId),
         sessionNumber: Number(form.sessionNumber),
-        sessionDateTime: new Date(form.sessionDateTime).toISOString(),
+        sessionDateTime: sessionDate,
         statusId: Number(form.statusId),
       });
       setModalOpen(false);
@@ -107,7 +140,21 @@ export default function SessionsPage() {
         subtitle="Scheduled sessions across all groups."
         actions={
           <PermissionGate permission={PERMISSIONS.ManageSessions}>
-            <Button icon={Plus} onClick={() => setModalOpen(true)}>
+            <Button
+              icon={Plus}
+              onClick={() => {
+                setForm({
+                  groupId: "",
+                  sessionNumber: 1,
+                  sessionDateTime: "",
+                  statusId: "",
+                });
+                setGroupSearch("");
+                setGroupDropdownOpen(false);
+                setError("");
+                setModalOpen(true);
+              }}
+            >
               Add session
             </Button>
           </PermissionGate>
@@ -157,21 +204,65 @@ export default function SessionsPage() {
         title="Add session"
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <Select
-            label="Group"
-            value={form.groupId}
-            onChange={(e) => setForm({ ...form, groupId: e.target.value })}
-            required
-          >
-            <option value="" disabled>
-              Select group
-            </option>
-            {groups.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name}
-              </option>
-            ))}
-          </Select>
+          <div className="relative">
+            <div className="relative">
+              <Search
+                size={14}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-muted)]"
+              />
+              <Input
+                label="Group"
+                className="pl-8"
+                placeholder="Search groups..."
+                value={groupSearch}
+                onChange={(e) => {
+                  setGroupSearch(e.target.value);
+                  setForm({ ...form, groupId: "" });
+                  setGroupDropdownOpen(true);
+                }}
+                onFocus={() => setGroupDropdownOpen(true)}
+                onBlur={() =>
+                  setTimeout(() => setGroupDropdownOpen(false), 150)
+                }
+                required
+              />
+            </div>
+            {groupDropdownOpen && (
+              <div
+                className="absolute z-10 mt-1 w-full max-h-48 overflow-y-auto glass-panel rounded-xl shadow-lg"
+                style={{ backgroundColor: "rgb(var(--surface))" }}
+              >
+                {filteredGroups.length === 0 ? (
+                  <p className="text-sm text-[color:var(--text-muted)] px-3 py-2">
+                    No matching groups.
+                  </p>
+                ) : (
+                  filteredGroups.map((group) => (
+                    <button
+                      type="button"
+                      key={group.id}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => selectGroup(group)}
+                      className="w-full text-left px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <span className="block">{group.name}</span>
+                      {(group.subjectGrade?.subject?.name ||
+                        group.subjectGrade?.grade?.name) && (
+                        <span className="block text-xs text-[color:var(--text-muted)]">
+                          {[
+                            group.subjectGrade?.subject?.name,
+                            group.subjectGrade?.grade?.name,
+                          ]
+                            .filter(Boolean)
+                            .join(" — ")}
+                        </span>
+                      )}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
           <div className="grid grid-cols-2 gap-3">
             <Input
               label="Session #"
