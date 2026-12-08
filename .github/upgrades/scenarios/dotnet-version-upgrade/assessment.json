@@ -1,0 +1,1424 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-08T17:08:52.7612654Z",
+  "analysisEndTime": "2026-12-08T17:08:55.0545399Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 4,
+      "issues": 6,
+      "incidents": 46,
+      "effort": 46
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 17,
+        "Optional": 0,
+        "Potential": 29,
+        "Information": 0
+      },
+      "category": {
+        "Project": 4,
+        "NuGet": 12,
+        "Api": 30
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "Api\\Api.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 10,
+      "properties": {
+        "appName": "Api",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 28,
+        "numberOfCodeFiles": 21,
+        "linesTotal": 1537,
+        "linesOfCode": 1414,
+        "totalApiScanned": 2877,
+        "minLinesOfCodeToChange": 7,
+        "maxLinesOfCodeToChange": 7
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "e8e26d8c-9350-4d5b-9e7a-c8c9079e4418",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.15"
+            },
+            "kind": "File",
+            "path": "Api\\Api.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.JwtBearer 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "a40017ff-3695-4279-bee6-6483305365a8",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15"
+            },
+            "kind": "File",
+            "path": "Api\\Api.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Design 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0da5a019-cece-4770-a359-f0a5d2468c78",
+          "ruleId": "Project.0002",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Api\\Api.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "65188f4d-ddfd-44bd-8a7b-03531dec726c",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var origins = builder.Configuration.GetSection(\u0022Cors:AllowedOrigins\u0022).Get\u003Cstring[]\u003E()\n                      ?? new[] { \u0022http://localhost:5173\u0022 };",
+              "protected": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "var origins = builder.Configuration.GetSection(\u0022Cors:AllowedOrigins\u0022).Get\u003Cstring[]\u003E()\n                      ?? new[] { \u0022http://localhost:5173\u0022 };",
+            "protectedSnippet": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "6450"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 124,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "ee3710fc-9ce8-43b2-8cde-581e1e043d5a",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };",
+              "protected": "M:System.TimeSpan.FromMinutes(System.Int64)"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };",
+            "protectedSnippet": "M:System.TimeSpan.FromMinutes(System.Int64)",
+            "label": "M:System.TimeSpan.FromMinutes(System.Int64)",
+            "properties": {
+              "CharCount": "6450"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 57,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "2089d2a5-1cfb-4190-a042-2989568a8a35",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };",
+              "protected": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };",
+            "protectedSnippet": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters",
+            "label": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6450"
+            },
+            "line": 57,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "d53c4896-f37d-4178-a5b7-18bc4f305124",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+              "protected": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults",
+            "label": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6450"
+            },
+            "line": 54,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "a8bcb45c-6878-47df-a93a-cef372862d17",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+              "protected": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+            "protectedSnippet": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme",
+            "label": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6450"
+            },
+            "line": 54,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "08d3d84c-b65a-4720-9999-0152c727bf9a",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6450"
+            },
+            "line": 54,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "e60562ee-f2b0-4eb1-9315-38f75c9799d2",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "Api\\Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})"
+            },
+            "kind": "File",
+            "path": "Api\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(options =\u003E\n    {\n        options.TokenValidationParameters = new TokenValidationParameters\n        {\n            ValidateIssuer = true,\n            ValidIssuer = jwtSettings.Issuer,\n            ValidateAudience = true,\n            ValidAudience = jwtSettings.Audience,\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),\n            ValidateLifetime = true,\n            ClockSkew = TimeSpan.FromMinutes(2)\n        };\n    });",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})",
+            "label": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6450"
+            },
+            "line": 54,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Application\\Application.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 2,
+      "properties": {
+        "appName": "Application",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 74,
+        "numberOfCodeFiles": 74,
+        "linesTotal": 3728,
+        "linesOfCode": 3728,
+        "totalApiScanned": 4404,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "e20555da-51a6-484a-9a5d-e8fb6b74b659",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Application\\Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.DependencyInjection.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+              "protected": "Microsoft.Extensions.DependencyInjection.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Application\\Application.csproj",
+            "snippet": "Microsoft.Extensions.DependencyInjection.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.DependencyInjection.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+            "label": "Microsoft.Extensions.DependencyInjection.Abstractions 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d0602052-eb74-4b19-ae78-f9dd75c055e8",
+          "ruleId": "Project.0002",
+          "projectPath": "Application\\Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Application\\Application.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Domain\\Domain.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "Domain",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 56,
+        "numberOfCodeFiles": 56,
+        "linesTotal": 1881,
+        "linesOfCode": 1881,
+        "totalApiScanned": 1467,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "7c519eba-8bc8-45c5-8349-3435a11d0ffe",
+          "ruleId": "Project.0002",
+          "projectPath": "Domain\\Domain.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Domain\\Domain.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Infrastructure\\Infrastructure.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 33,
+      "properties": {
+        "appName": "Infrastructure",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 78,
+        "numberOfCodeFiles": 78,
+        "linesTotal": 13677,
+        "linesOfCode": 13677,
+        "totalApiScanned": 18659,
+        "minLinesOfCodeToChange": 23,
+        "maxLinesOfCodeToChange": 23
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "6fcadedd-ef22-402a-ad72-1ba3ed80070b",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d4f8f92a-51b5-48ac-a690-ba18094b0c79",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.SqlServer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.SqlServer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.SqlServer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.SqlServer, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.SqlServer 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.SqlServer",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "9cb9054b-3756-4d8d-912b-170263d62cdd",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Tools 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "141fab75-068f-4644-957e-7a28003a2914",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Configuration.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Abstractions, and replace with new package Microsoft.Extensions.Configuration.Abstractions 10.0.15",
+              "protected": "Microsoft.Extensions.Configuration.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Abstractions, and replace with new package Microsoft.Extensions.Configuration.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Configuration.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Abstractions, and replace with new package Microsoft.Extensions.Configuration.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Configuration.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Abstractions, and replace with new package Microsoft.Extensions.Configuration.Abstractions 10.0.15",
+            "label": "Microsoft.Extensions.Configuration.Abstractions 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Configuration.Abstractions",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "74bd566b-7fc0-44b4-81af-34d7c5136bd6",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Hosting.Abstractions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting.Abstractions, and replace with new package Microsoft.Extensions.Hosting.Abstractions 10.0.15",
+              "protected": "Microsoft.Extensions.Hosting.Abstractions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting.Abstractions, and replace with new package Microsoft.Extensions.Hosting.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Hosting.Abstractions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting.Abstractions, and replace with new package Microsoft.Extensions.Hosting.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Hosting.Abstractions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting.Abstractions, and replace with new package Microsoft.Extensions.Hosting.Abstractions 10.0.15",
+            "label": "Microsoft.Extensions.Hosting.Abstractions 9.0.0",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Hosting.Abstractions",
+              "PackageVersion": "9.0.0",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "2e97a425-392f-476f-81f9-5370a99f5c83",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Logging.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Abstractions, and replace with new package Microsoft.Extensions.Logging.Abstractions 10.0.15",
+              "protected": "Microsoft.Extensions.Logging.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Abstractions, and replace with new package Microsoft.Extensions.Logging.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Logging.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Abstractions, and replace with new package Microsoft.Extensions.Logging.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Logging.Abstractions, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Abstractions, and replace with new package Microsoft.Extensions.Logging.Abstractions 10.0.15",
+            "label": "Microsoft.Extensions.Logging.Abstractions 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Logging.Abstractions",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "974d726c-2cf7-4895-88aa-eefcee39550e",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Options, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options, and replace with new package Microsoft.Extensions.Options 10.0.15",
+              "protected": "Microsoft.Extensions.Options, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options, and replace with new package Microsoft.Extensions.Options 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Options, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options, and replace with new package Microsoft.Extensions.Options 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Options, 9.0.12\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options, and replace with new package Microsoft.Extensions.Options 10.0.15",
+            "label": "Microsoft.Extensions.Options 9.0.12",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Options",
+              "PackageVersion": "9.0.12",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "fbddcfd5-3341-4c36-b4d1-828ed435749d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Options.ConfigurationExtensions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.15",
+              "protected": "Microsoft.Extensions.Options.ConfigurationExtensions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Options.ConfigurationExtensions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Options.ConfigurationExtensions, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.15",
+            "label": "Microsoft.Extensions.Options.ConfigurationExtensions 9.0.0",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Options.ConfigurationExtensions",
+              "PackageVersion": "9.0.0",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5d9df074-36e2-44f9-838e-019432eadefc",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Management, 9.0.0\n\nRecommendation:\n\nRemove System.Management, and replace with new package System.Management 10.0.15",
+              "protected": "System.Management, 9.0.0\n\nRecommendation:\n\nRemove System.Management, and replace with new package System.Management 10.0.15"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "System.Management, 9.0.0\n\nRecommendation:\n\nRemove System.Management, and replace with new package System.Management 10.0.15",
+            "protectedSnippet": "System.Management, 9.0.0\n\nRecommendation:\n\nRemove System.Management, and replace with new package System.Management 10.0.15",
+            "label": "System.Management 9.0.0",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageVersion": "9.0.0",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "bde949ca-adf3-41de-81c8-a357d00bf15e",
+          "ruleId": "Project.0002",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Infrastructure.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "9ab915dc-0c74-48ed-987d-3fd97f2107ec",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "_interval = TimeSpan.FromHours(Math.Max(1, settings.Value.IntervalHours));",
+              "protected": "M:System.TimeSpan.FromHours(System.Double)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Workers\\DatabaseBackupWorker.cs",
+            "snippet": "_interval = TimeSpan.FromHours(Math.Max(1, settings.Value.IntervalHours));",
+            "protectedSnippet": "M:System.TimeSpan.FromHours(System.Double)",
+            "label": "M:System.TimeSpan.FromHours(System.Double)",
+            "properties": {
+              "CharCount": "2457"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 23,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "06fe5b32-00d3-4c66-adfd-992670fa08b5",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "_interval = TimeSpan.FromHours(Math.Max(1, settings.Value.IntervalHours));",
+              "protected": "M:System.TimeSpan.FromHours(System.Double)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Workers\\DatabaseBackupWorker.cs",
+            "snippet": "_interval = TimeSpan.FromHours(Math.Max(1, settings.Value.IntervalHours));",
+            "protectedSnippet": "M:System.TimeSpan.FromHours(System.Double)",
+            "label": "M:System.TimeSpan.FromHours(System.Double)",
+            "properties": {
+              "CharCount": "2457"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 23,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "45bb35a3-f4b0-4f66-8927-9678f8857546",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: .NET 10 obsoletions with custom IDs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "byte[] hashToCompare = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                iterations,\r\n                HashAlgorithm,\r\n                hash.Length);",
+              "protected": "T:System.Security.Cryptography.Rfc2898DeriveBytes"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Security\\PasswordHasher.cs",
+            "snippet": "byte[] hashToCompare = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                iterations,\r\n                HashAlgorithm,\r\n                hash.Length);",
+            "protectedSnippet": "T:System.Security.Cryptography.Rfc2898DeriveBytes",
+            "label": "T:System.Security.Cryptography.Rfc2898DeriveBytes",
+            "properties": {
+              "CharCount": "1920"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/10.0/obsolete-apis.md",
+                "isCustom": false
+              }
+            ],
+            "line": 47,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "38c75c86-22d8-4498-b7fe-29970c924e6e",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: .NET 10 obsoletions with custom IDs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "byte[] hashToCompare = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                iterations,\r\n                HashAlgorithm,\r\n                hash.Length);",
+              "protected": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Security\\PasswordHasher.cs",
+            "snippet": "byte[] hashToCompare = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                iterations,\r\n                HashAlgorithm,\r\n                hash.Length);",
+            "protectedSnippet": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)",
+            "label": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)",
+            "properties": {
+              "CharCount": "1920"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/10.0/obsolete-apis.md",
+                "isCustom": false
+              }
+            ],
+            "line": 47,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "aa284fd1-dadc-48f9-9838-de646d5a9896",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: .NET 10 obsoletions with custom IDs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "byte[] hash = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                Iterations,\r\n                HashAlgorithm,\r\n                KeySize);",
+              "protected": "T:System.Security.Cryptography.Rfc2898DeriveBytes"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Security\\PasswordHasher.cs",
+            "snippet": "byte[] hash = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                Iterations,\r\n                HashAlgorithm,\r\n                KeySize);",
+            "protectedSnippet": "T:System.Security.Cryptography.Rfc2898DeriveBytes",
+            "label": "T:System.Security.Cryptography.Rfc2898DeriveBytes",
+            "properties": {
+              "CharCount": "1920"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/10.0/obsolete-apis.md",
+                "isCustom": false
+              }
+            ],
+            "line": 24,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "52a64650-4fdf-4911-af31-3a7a6810ebc1",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: .NET 10 obsoletions with custom IDs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "byte[] hash = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                Iterations,\r\n                HashAlgorithm,\r\n                KeySize);",
+              "protected": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Security\\PasswordHasher.cs",
+            "snippet": "byte[] hash = Rfc2898DeriveBytes.Pbkdf2(\r\n                password,\r\n                salt,\r\n                Iterations,\r\n                HashAlgorithm,\r\n                KeySize);",
+            "protectedSnippet": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)",
+            "label": "M:System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(System.String,System.Byte[],System.Int32,System.Security.Cryptography.HashAlgorithmName,System.Int32)",
+            "properties": {
+              "CharCount": "1920"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/10.0/obsolete-apis.md",
+                "isCustom": false
+              }
+            ],
+            "line": 24,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "64eeaa18-9bef-4cb1-a175-7ad193f654c8",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+              "protected": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+            "protectedSnippet": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler",
+            "label": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 56,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "63b9b9f3-b0dd-4f77-8352-0532b3e92b7d",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+              "protected": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.#ctor"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+            "protectedSnippet": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.#ctor",
+            "label": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.#ctor",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 56,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "a79778e2-a095-4883-8ca4-add135c24ee3",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+              "protected": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.WriteToken(Microsoft.IdentityModel.Tokens.SecurityToken)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var value = new JwtSecurityTokenHandler().WriteToken(token);",
+            "protectedSnippet": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.WriteToken(Microsoft.IdentityModel.Tokens.SecurityToken)",
+            "label": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.WriteToken(Microsoft.IdentityModel.Tokens.SecurityToken)",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 56,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "c7ba5562-e1ab-47f1-9388-52e6b149eab7",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var token = new JwtSecurityToken(\n                issuer: _settings.Issuer,\n                audience: _settings.Audience,\n                claims: claims,\n                expires: expires,\n                signingCredentials: creds);",
+              "protected": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityToken"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var token = new JwtSecurityToken(\n                issuer: _settings.Issuer,\n                audience: _settings.Audience,\n                claims: claims,\n                expires: expires,\n                signingCredentials: creds);",
+            "protectedSnippet": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityToken",
+            "label": "T:System.IdentityModel.Tokens.Jwt.JwtSecurityToken",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 49,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "414cd966-1df3-4a46-b66f-bfa1f74c677d",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var token = new JwtSecurityToken(\n                issuer: _settings.Issuer,\n                audience: _settings.Audience,\n                claims: claims,\n                expires: expires,\n                signingCredentials: creds);",
+              "protected": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityToken.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{System.Security.Claims.Claim},System.Nullable{System.DateTime},System.Nullable{System.DateTime},Microsoft.IdentityModel.Tokens.SigningCredentials)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var token = new JwtSecurityToken(\n                issuer: _settings.Issuer,\n                audience: _settings.Audience,\n                claims: claims,\n                expires: expires,\n                signingCredentials: creds);",
+            "protectedSnippet": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityToken.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{System.Security.Claims.Claim},System.Nullable{System.DateTime},System.Nullable{System.DateTime},Microsoft.IdentityModel.Tokens.SigningCredentials)",
+            "label": "M:System.IdentityModel.Tokens.Jwt.JwtSecurityToken.#ctor(System.String,System.String,System.Collections.Generic.IEnumerable{System.Security.Claims.Claim},System.Nullable{System.DateTime},System.Nullable{System.DateTime},Microsoft.IdentityModel.Tokens.SigningCredentials)",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 49,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "f90766ec-38e8-42eb-bd70-8701b0cc38d9",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+              "protected": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+            "protectedSnippet": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames",
+            "label": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 33,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "542d86bc-03c0-44fe-933b-42ca336900d9",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+              "protected": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Jti"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+            "protectedSnippet": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Jti",
+            "label": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Jti",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 33,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "4b23d123-6d1c-4812-85b1-60fb1a777561",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+              "protected": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+            "protectedSnippet": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames",
+            "label": "T:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 33,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "3ab43fa6-b022-40a5-93f8-4e83e829fb89",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+              "protected": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\Security\\JwtService.cs",
+            "snippet": "var claims = new List\u003CClaim\u003E\n            {\n                new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),\n                new(ClaimTypes.NameIdentifier, user.Id.ToString()),\n                new(ClaimTypes.Name, user.UserName),\n                new(ClaimTypes.Email, user.Email),\n                new(PermissionsClaimType, (user.Role?.PermissionsMask ?? 0L).ToString()),\n            };",
+            "protectedSnippet": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub",
+            "label": "F:System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub",
+            "properties": {
+              "CharCount": "2238"
+            },
+            "line": 33,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "3f85e76f-54bf-4ab5-bb93-01e37c52a1f5",
+          "ruleId": "Api.0002",
+          "description": "API is available in package System.Management, 8.0.0. Add package reference to System.Management, 8.0.0",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var serial = obj[\u0022SerialNumber\u0022]?.ToString();",
+              "protected": "P:System.Management.ManagementBaseObject.Item(System.String)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\License\\LicenseService.cs",
+            "snippet": "var serial = obj[\u0022SerialNumber\u0022]?.ToString();",
+            "protectedSnippet": "P:System.Management.ManagementBaseObject.Item(System.String)",
+            "label": "P:System.Management.ManagementBaseObject.Item(System.String)",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageNewVersion": "8.0.0",
+              "CharCount": "7160"
+            },
+            "line": 140,
+            "column": 20
+          }
+        },
+        {
+          "incidentId": "0acab74a-d1ee-4993-a434-358497f6abe7",
+          "ruleId": "Api.0002",
+          "description": "API is available in package System.Management, 8.0.0. Add package reference to System.Management, 8.0.0",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "foreach (var obj in searcher.Get())\n                {\n                    var serial = obj[\u0022SerialNumber\u0022]?.ToString();\n                    if (!string.IsNullOrWhiteSpace(serial))\n                        return serial.Trim();\n                }",
+              "protected": "T:System.Management.ManagementObjectCollection"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\License\\LicenseService.cs",
+            "snippet": "foreach (var obj in searcher.Get())\n                {\n                    var serial = obj[\u0022SerialNumber\u0022]?.ToString();\n                    if (!string.IsNullOrWhiteSpace(serial))\n                        return serial.Trim();\n                }",
+            "protectedSnippet": "T:System.Management.ManagementObjectCollection",
+            "label": "T:System.Management.ManagementObjectCollection",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageNewVersion": "8.0.0",
+              "CharCount": "7160"
+            },
+            "line": 138,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "4617e692-3da9-4519-b276-3bfbbed5ec64",
+          "ruleId": "Api.0002",
+          "description": "API is available in package System.Management, 8.0.0. Add package reference to System.Management, 8.0.0",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "foreach (var obj in searcher.Get())\n                {\n                    var serial = obj[\u0022SerialNumber\u0022]?.ToString();\n                    if (!string.IsNullOrWhiteSpace(serial))\n                        return serial.Trim();\n                }",
+              "protected": "M:System.Management.ManagementObjectSearcher.Get"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\License\\LicenseService.cs",
+            "snippet": "foreach (var obj in searcher.Get())\n                {\n                    var serial = obj[\u0022SerialNumber\u0022]?.ToString();\n                    if (!string.IsNullOrWhiteSpace(serial))\n                        return serial.Trim();\n                }",
+            "protectedSnippet": "M:System.Management.ManagementObjectSearcher.Get",
+            "label": "M:System.Management.ManagementObjectSearcher.Get",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageNewVersion": "8.0.0",
+              "CharCount": "7160"
+            },
+            "line": 138,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "4ae7ffeb-271e-49d1-a37b-19299897d007",
+          "ruleId": "Api.0002",
+          "description": "API is available in package System.Management, 8.0.0. Add package reference to System.Management, 8.0.0",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "using var searcher = new System.Management.ManagementObjectSearcher(\n                    \u0022SELECT SerialNumber FROM Win32_BaseBoard\u0022);",
+              "protected": "T:System.Management.ManagementObjectSearcher"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\License\\LicenseService.cs",
+            "snippet": "using var searcher = new System.Management.ManagementObjectSearcher(\n                    \u0022SELECT SerialNumber FROM Win32_BaseBoard\u0022);",
+            "protectedSnippet": "T:System.Management.ManagementObjectSearcher",
+            "label": "T:System.Management.ManagementObjectSearcher",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageNewVersion": "8.0.0",
+              "CharCount": "7160"
+            },
+            "line": 136,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "33d0cf87-a116-4c2c-ba57-10c692a82611",
+          "ruleId": "Api.0002",
+          "description": "API is available in package System.Management, 8.0.0. Add package reference to System.Management, 8.0.0",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "using var searcher = new System.Management.ManagementObjectSearcher(\n                    \u0022SELECT SerialNumber FROM Win32_BaseBoard\u0022);",
+              "protected": "M:System.Management.ManagementObjectSearcher.#ctor(System.String)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\Services\\License\\LicenseService.cs",
+            "snippet": "using var searcher = new System.Management.ManagementObjectSearcher(\n                    \u0022SELECT SerialNumber FROM Win32_BaseBoard\u0022);",
+            "protectedSnippet": "M:System.Management.ManagementObjectSearcher.#ctor(System.String)",
+            "label": "M:System.Management.ManagementObjectSearcher.#ctor(System.String)",
+            "properties": {
+              "PackageId": "System.Management",
+              "PackageNewVersion": "8.0.0",
+              "CharCount": "7160"
+            },
+            "line": 136,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "1bba4620-b487-4296-bd61-da26d9f19428",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CWhatsAppSettings\u003E(configuration.GetSection(\u0022WhatsApp\u0022));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\DependencyInjection\\DependencyInjection.cs",
+            "snippet": "services.Configure\u003CWhatsAppSettings\u003E(configuration.GetSection(\u0022WhatsApp\u0022));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "2172"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 32,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "aa558188-dc2f-41ef-b8ce-626fd5b680ff",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CBackupSettings\u003E(configuration.GetSection(\u0022Backup\u0022));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\DependencyInjection\\DependencyInjection.cs",
+            "snippet": "services.Configure\u003CBackupSettings\u003E(configuration.GetSection(\u0022Backup\u0022));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "2172"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 31,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "4cb68806-f7ef-416c-b577-7d0653f1d658",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "Infrastructure\\Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CJwtSettings\u003E(configuration.GetSection(\u0022Jwt\u0022));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "Infrastructure\\DependencyInjection\\DependencyInjection.cs",
+            "snippet": "services.Configure\u003CJwtSettings\u003E(configuration.GetSection(\u0022Jwt\u0022));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "2172"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 30,
+            "column": 12
+          }
+        }
+      ],
+      "features": [
+        {
+          "featureId": "IdentityModel",
+          "incidents": [
+            "3ab43fa6-b022-40a5-93f8-4e83e829fb89",
+            "4b23d123-6d1c-4812-85b1-60fb1a777561",
+            "542d86bc-03c0-44fe-933b-42ca336900d9",
+            "f90766ec-38e8-42eb-bd70-8701b0cc38d9",
+            "414cd966-1df3-4a46-b66f-bfa1f74c677d",
+            "c7ba5562-e1ab-47f1-9388-52e6b149eab7",
+            "a79778e2-a095-4883-8ca4-add135c24ee3",
+            "63b9b9f3-b0dd-4f77-8352-0532b3e92b7d",
+            "64eeaa18-9bef-4cb1-a175-7ad193f654c8"
+          ]
+        },
+        {
+          "featureId": "SystemManagement",
+          "incidents": [
+            "33d0cf87-a116-4c2c-ba57-10c692a82611",
+            "4ae7ffeb-271e-49d1-a37b-19299897d007",
+            "4617e692-3da9-4519-b276-3bfbbed5ec64",
+            "0acab74a-d1ee-4993-a434-358497f6abe7",
+            "3f85e76f-54bf-4ab5-bb93-01e37c52a1f5"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "API is source incompatible for selected .NET version: requires code changes to compile successfully when targeting a new version, such as removing obsolete APIs or changing method signatures.",
+      "label": "Source incompatible for selected .NET version",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0001": {
+      "id": "Api.0001",
+      "isFeature": false,
+      "description": "API is binary incompatible for selected .NET version: affects existing binaries, often requiring recompilation, because the API has changed in a way that prevents older binaries from loading or executing.",
+      "label": "Binary incompatible for selected .NET version",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "IdentityModel": {
+      "id": "IdentityModel",
+      "isFeature": false,
+      "description": "Windows Identity Foundation (WIF), SAML, and claims-based authentication APIs that have been replaced by modern identity libraries. WIF was the original identity framework for .NET Framework. Migrate to Microsoft.IdentityModel.* packages (modern identity stack).",
+      "label": "IdentityModel \u0026 Claims-based Security",
+      "severity": "Mandatory",
+      "effort": 4,
+      "links": [
+        {
+          "title": "Microsoft.IdentityModel packages",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2341614",
+          "isCustom": false
+        }
+      ]
+    },
+    "SystemManagement": {
+      "id": "SystemManagement",
+      "isFeature": false,
+      "description": "Windows Management Instrumentation (WMI) APIs for system administration and monitoring that are available via NuGet package System.Management. These APIs provide access to Windows system information but are Windows-only; consider cross-platform alternatives for new code.",
+      "label": "System Management (WMI)",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "System.Management package",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2342001",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}
