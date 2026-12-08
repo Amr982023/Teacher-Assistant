@@ -26,8 +26,18 @@ namespace Domain.Models
 
         public static Result<ClassSession> Create(Group group, int number, DateTime date, SessionStatus status)
         {
-            if (date < DateTime.Now)
-                return Result<ClassSession>.Failure("Session date invalid");
+            // Ensure we're comparing UTC times
+            // If the DateTime is unspecified (from JSON), treat it as local and convert to UTC
+            DateTime utcDate = date.Kind switch
+            {
+                DateTimeKind.Utc => date,
+                DateTimeKind.Local => date.ToUniversalTime(),
+                _ => DateTime.SpecifyKind(date, DateTimeKind.Local).ToUniversalTime() // Unspecified: assume local
+            };
+
+            // Compare with current UTC time
+            if (utcDate < DateTime.UtcNow)
+                return Result<ClassSession>.Failure("Session date must be in the future");
 
             return Result<ClassSession>.Success(
                 new ClassSession(group, number, date, status));
