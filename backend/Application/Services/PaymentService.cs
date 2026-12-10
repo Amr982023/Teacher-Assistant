@@ -69,6 +69,12 @@ namespace Application.Services
             return Result<IEnumerable<Payment>>.Success(payments);
         }
 
+        public async Task<Result<IEnumerable<Payment>>> GetAllAsync()
+        {
+            var payments = await _uow.Payments.GetAllAsync();
+            return Result<IEnumerable<Payment>>.Success(payments);
+        }
+
         public async Task<Result<bool>> DeleteAsync(int id)
         {
             var payment = await _uow.Payments.GetByIdAsync(id);

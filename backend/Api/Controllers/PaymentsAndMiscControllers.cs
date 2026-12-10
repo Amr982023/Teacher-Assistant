@@ -27,6 +27,10 @@ namespace Api.Controllers
         [RequirePermission(Permissions.ViewPayments)]
         public async Task<IActionResult> GetByStudent(int studentId) => FromResult(await _payments.GetByStudentAsync(studentId));
 
+        [HttpGet]
+        [RequirePermission(Permissions.ViewPayments)]
+        public async Task<IActionResult> GetAll() => FromResult(await _payments.GetAllAsync());
+
         [HttpGet("due")]
         [RequirePermission(Permissions.ViewPayments)]
         public async Task<IActionResult> GetDue([FromQuery] int studentId, [FromQuery] int groupId, [FromQuery] int year, [FromQuery] int month)

@@ -125,7 +125,7 @@ export default function PaymentsPage() {
   function loadPaymentsWithFilters() {
     setLoading(true);
     paymentsApi
-      .byStudent(0) // Fetch all payments
+      .getAll() // Fetch all payments
       .then((allPayments) => {
         let filtered = allPayments;
 

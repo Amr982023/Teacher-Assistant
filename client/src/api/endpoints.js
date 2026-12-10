@@ -188,6 +188,7 @@ export const examResultsApi = {
 };
 export const paymentsApi = {
   get: (id) => api.get(`/payments/${id}`).then((r) => r.data),
+  getAll: () => api.get("/payments").then((r) => r.data),
   byStudent: (studentId) =>
     api.get(`/payments/by-student/${studentId}`).then((r) => r.data),
   // returns { studentId, groupId, year, month, sessionFees, discountPct, isScholarship, dueAmount, paidAmount, balance }

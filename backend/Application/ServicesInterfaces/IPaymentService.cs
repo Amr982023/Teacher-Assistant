@@ -13,6 +13,7 @@ namespace Application.ServicesInterfaces
 
         Task<Result<Payment>> GetByIdAsync(int id);
         Task<Result<IEnumerable<Payment>>> GetByStudentAsync(int studentId);
+        Task<Result<IEnumerable<Payment>>> GetAllAsync();
         Task<Result<bool>> DeleteAsync(int id);
 
         /// <summary>Due vs. paid vs. balance for one student/group/year/month — used by the payment form.</summary>

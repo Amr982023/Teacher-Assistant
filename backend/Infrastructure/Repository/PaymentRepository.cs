@@ -15,6 +15,18 @@ namespace Infrastructure.Repository
         {
         }
 
+        /// <summary>
+        /// Override to include related Group and Student entities for all payments
+        /// </summary>
+        public override async Task<IEnumerable<Payment>> GetAllAsync()
+        {
+            return await _dbSet
+                .Include(p => p.Group)
+                .Include(p => p.Student)
+                .OrderByDescending(p => p.Id)
+                .ToListAsync();
+        }
+
         public async Task<decimal> GetTotalPaidAsync(int studentId, int groupId, int year, int month)
         {
             return await _dbSet
