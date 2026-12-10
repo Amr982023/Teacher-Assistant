@@ -1,0 +1,5 @@
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\wwwroot\assets\index-DQkm_8Mb.js
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\wwwroot\favicon.svg
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\wwwroot\index.html
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\wwwroot\assets\index-BxyaD3NA.css
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\wwwroot\icons.svg

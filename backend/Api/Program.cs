@@ -45,7 +45,8 @@ builder.Services.AddDbContext<CenterDbContext>(options =>
 {
     if (databaseProvider.ToUpper() == "POSTGRESQL")
     {
-        options.UseNpgsql(connectionString);
+        options.UseNpgsql(connectionString, npgsqlOptions =>
+            npgsqlOptions.MigrationsAssembly("Infrastructure.PostgreSQL.Migrations"));
     }
     else
     {
@@ -54,7 +55,6 @@ builder.Services.AddDbContext<CenterDbContext>(options =>
 });
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
 // ---------------------------------------------------------------------------
 // Application services (business logic, already implemented in the original
 // WinForms Presentation layer — reused as-is) + new Auth/Role services.

@@ -83,7 +83,7 @@
           }
         }
       },
-      "Microsoft.Bcl.Cryptography/10.0.2": {
+      "Microsoft.Bcl.Cryptography/10.0.16": {
         "type": "package",
         "compile": {
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {
@@ -893,7 +893,7 @@
           }
         }
       },
-      "Npgsql/10.0.0": {
+      "Npgsql/10.0.4": {
         "type": "package",
         "compile": {
           "lib/net10.0/Npgsql.dll": {
@@ -906,12 +906,12 @@
           }
         }
       },
-      "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.0": {
+      "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4": {
         "type": "package",
         "dependencies": {
-          "Microsoft.EntityFrameworkCore": "[10.0.0, 11.0.0)",
-          "Microsoft.EntityFrameworkCore.Relational": "[10.0.0, 11.0.0)",
-          "Npgsql": "10.0.0"
+          "Microsoft.EntityFrameworkCore": "[10.0.15, 11.0.0)",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, 11.0.0)",
+          "Npgsql": "10.0.4"
         },
         "compile": {
           "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
@@ -1276,6 +1276,7 @@
         "dependencies": {
           "Application": "1.0.0",
           "Domain": "1.0.0",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.EntityFrameworkCore": "10.0.15",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.15",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.0",
@@ -1287,6 +1288,20 @@
         },
         "runtime": {
           "bin/placeholder/Infrastructure.dll": {}
+        }
+      },
+      "Infrastructure.PostgreSQL.Migrations/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Infrastructure": "1.0.0",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4"
+        },
+        "compile": {
+          "bin/placeholder/Infrastructure.PostgreSQL.Migrations.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Infrastructure.PostgreSQL.Migrations.dll": {}
         }
       }
     }
@@ -1390,10 +1405,10 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Microsoft.Bcl.Cryptography/10.0.2": {
-      "sha512": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw==",
+    "Microsoft.Bcl.Cryptography/10.0.16": {
+      "sha512": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA==",
       "type": "package",
-      "path": "microsoft.bcl.cryptography/10.0.2",
+      "path": "microsoft.bcl.cryptography/10.0.16",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1416,7 +1431,7 @@
         "lib/netstandard2.0/Microsoft.Bcl.Cryptography.xml",
         "lib/netstandard2.1/Microsoft.Bcl.Cryptography.dll",
         "lib/netstandard2.1/Microsoft.Bcl.Cryptography.xml",
-        "microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
+        "microsoft.bcl.cryptography.10.0.16.nupkg.sha512",
         "microsoft.bcl.cryptography.nuspec",
         "useSharedDesignerContext.txt"
       ]
@@ -3276,10 +3291,10 @@
         "packageIcon.png"
       ]
     },
-    "Npgsql/10.0.0": {
-      "sha512": "xZAYhPOU2rUIFpV48xsqhCx9vXs6Y+0jX2LCoSEfDFYMw9jtAOUk3iQsCnDLrFIv9NT3JGMihn7nnuZsPKqJmA==",
+    "Npgsql/10.0.4": {
+      "sha512": "m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==",
       "type": "package",
-      "path": "npgsql/10.0.0",
+      "path": "npgsql/10.0.4",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3290,22 +3305,22 @@
         "lib/net8.0/Npgsql.xml",
         "lib/net9.0/Npgsql.dll",
         "lib/net9.0/Npgsql.xml",
-        "npgsql.10.0.0.nupkg.sha512",
+        "npgsql.10.0.4.nupkg.sha512",
         "npgsql.nuspec",
         "postgresql.png"
       ]
     },
-    "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.0": {
-      "sha512": "E2+uSWxSB8LdsUVwPaqRWOcGOP92biry2JEwc0KJMdLJF+aZdczeIdEXVwEyv4nSVMQJH0o8tLhyAMiR6VF0lw==",
+    "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4": {
+      "sha512": "KRFbmHOn260bgSSQTKZsKtvEFW1k1AaZUtb/IPmW31M47qMkzAOglP7FHQgMeqpZeMJ2rjRwczfEUP5lyWUAdA==",
       "type": "package",
-      "path": "npgsql.entityframeworkcore.postgresql/10.0.0",
+      "path": "npgsql.entityframeworkcore.postgresql/10.0.4",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
         "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll",
         "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.xml",
-        "npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512",
+        "npgsql.entityframeworkcore.postgresql.10.0.4.nupkg.sha512",
         "npgsql.entityframeworkcore.postgresql.nuspec",
         "postgresql.png"
       ]
@@ -3809,6 +3824,11 @@
       "type": "project",
       "path": "../Infrastructure/Infrastructure.csproj",
       "msbuildProject": "../Infrastructure/Infrastructure.csproj"
+    },
+    "Infrastructure.PostgreSQL.Migrations/1.0.0": {
+      "type": "project",
+      "path": "../Infrastructure.PostgreSQL.Migrations/Infrastructure.PostgreSQL.Migrations.csproj",
+      "msbuildProject": "../Infrastructure.PostgreSQL.Migrations/Infrastructure.PostgreSQL.Migrations.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -3816,9 +3836,11 @@
       "Application >= 1.0.0",
       "Domain >= 1.0.0",
       "Infrastructure >= 1.0.0",
+      "Infrastructure.PostgreSQL.Migrations >= 1.0.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.15",
+      "Microsoft.Bcl.Cryptography >= 10.0.16",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.15",
-      "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.0",
+      "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.4",
       "Swashbuckle.AspNetCore >= 7.2.0"
     ]
   },
@@ -3861,6 +3883,9 @@
             "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Domain.csproj": {
               "projectPath": "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Domain\\Domain.csproj"
             },
+            "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure.PostgreSQL.Migrations\\Infrastructure.PostgreSQL.Migrations.csproj": {
+              "projectPath": "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure.PostgreSQL.Migrations\\Infrastructure.PostgreSQL.Migrations.csproj"
+            },
             "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Infrastructure.csproj": {
               "projectPath": "D:\\Disk E\\Novexus Solution\\TeacherAssistant\\backend\\Infrastructure\\Infrastructure.csproj"
             }
@@ -3888,6 +3913,10 @@
             "target": "Package",
             "version": "[10.0.15, )"
           },
+          "Microsoft.Bcl.Cryptography": {
+            "target": "Package",
+            "version": "[10.0.16, )"
+          },
           "Microsoft.EntityFrameworkCore.Design": {
             "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
             "suppressParent": "All",
@@ -3896,7 +3925,7 @@
           },
           "Npgsql.EntityFrameworkCore.PostgreSQL": {
             "target": "Package",
-            "version": "[10.0.0, )"
+            "version": "[10.0.4, )"
           },
           "Swashbuckle.AspNetCore": {
             "target": "Package",
@@ -4339,17 +4368,5 @@
         }
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  }
 }

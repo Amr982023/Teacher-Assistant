@@ -185,3 +185,9 @@ D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net10.0\Center
 D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net10.0\Api.genruntimeconfig.cache
 D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net10.0\ref\CenterApp.Api.dll
 D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\web.config
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\appsettings.Production.json
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\Npgsql.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\Infrastructure.PostgreSQL.Migrations.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Api\bin\Debug\net10.0\Infrastructure.PostgreSQL.Migrations.pdb
