@@ -263,7 +263,7 @@ export default function NotificationsPage() {
               is unaffected.
             </p>
             <div className="flex flex-col gap-2">
-              {settings.map((s) => (
+              {(settings || []).map((s) => (
                 <label
                   key={s.key}
                   className="flex items-center justify-between text-sm glass rounded-xl px-3 py-2"
@@ -301,7 +301,7 @@ export default function NotificationsPage() {
                     className="col-span-2"
                   >
                     <option value="">Select group</option>
-                    {groups.map((g) => (
+                    {(groups || []).map((g) => (
                       <option key={g.id} value={g.id}>
                         {g.name}
                       </option>
@@ -448,7 +448,7 @@ export default function NotificationsPage() {
                       className="col-span-2"
                     >
                       <option value="">Select group</option>
-                      {groups.map((g) => (
+                      {(groups || []).map((g) => (
                         <option key={g.id} value={g.id}>
                           {g.name}
                         </option>
@@ -465,7 +465,7 @@ export default function NotificationsPage() {
                       className="col-span-2"
                     >
                       <option value="">Select group first</option>
-                      {groups.map((g) => (
+                      {(groups || []).map((g) => (
                         <option key={g.id} value={g.id}>
                           {g.name}
                         </option>

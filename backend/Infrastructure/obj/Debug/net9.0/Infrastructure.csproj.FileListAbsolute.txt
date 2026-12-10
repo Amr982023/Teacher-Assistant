@@ -18,3 +18,23 @@ E:\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\ref
 E:\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.pdb
 E:\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.genruntimeconfig.cache
 E:\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\ref\Infrastructure.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Infrastructure.deps.json
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Infrastructure.runtimeconfig.json
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Infrastructure.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Infrastructure.pdb
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Application.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Domain.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Application.pdb
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\bin\Debug\net9.0\Domain.pdb
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.csproj.AssemblyReference.cache
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.AssemblyInfoInputs.cache
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.AssemblyInfo.cs
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.csproj.CoreCompileInputs.cache
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.sourcelink.json
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastr.15EFFBFE.Up2Date
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\refint\Infrastructure.dll
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.pdb
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\Infrastructure.genruntimeconfig.cache
+D:\Disk E\Novexus Solution\TeacherAssistant\backend\Infrastructure\obj\Debug\net9.0\ref\Infrastructure.dll

@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Pencil,
   Trophy,
+  Search,
 } from "lucide-react";
 import {
   examsApi,
@@ -112,6 +113,27 @@ export default function ExamsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_EXAM_FORM);
   const [error, setError] = useState("");
+  const [groupSearch, setGroupSearch] = useState("");
+  const [groupDropdownOpen, setGroupDropdownOpen] = useState(false);
+  const filteredGroups = groups.filter((group) => {
+    const query = groupSearch.trim().toLowerCase();
+    return (
+      !query ||
+      [
+        group.name,
+        group.subjectGrade?.subject?.name,
+        group.subjectGrade?.grade?.name,
+      ]
+        .filter(Boolean)
+        .some((value) => value.toLowerCase().includes(query))
+    );
+  });
+
+  function selectExamGroup(group) {
+    setForm({ ...form, groupId: String(group.id) });
+    setGroupSearch(group.name);
+    setGroupDropdownOpen(false);
+  }
 
   const [resultsOpen, setResultsOpen] = useState(null); // exam row
   const [examResults, setExamResults] = useState([]);
@@ -175,6 +197,11 @@ export default function ExamsPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    if (!form.groupId) {
+      setError("Select a group from the list.");
+      return;
+    }
+
     try {
       await examsApi.create({
         groupId: Number(form.groupId),
@@ -387,7 +414,16 @@ export default function ExamsPage() {
         actions={
           tab === "exams" && (
             <PermissionGate permission={PERMISSIONS.ManageExams}>
-              <Button icon={Plus} onClick={() => setModalOpen(true)}>
+              <Button
+                icon={Plus}
+                onClick={() => {
+                  setForm(EMPTY_EXAM_FORM);
+                  setGroupSearch("");
+                  setGroupDropdownOpen(false);
+                  setError("");
+                  setModalOpen(true);
+                }}
+              >
                 Add exam
               </Button>
             </PermissionGate>
@@ -419,7 +455,7 @@ export default function ExamsPage() {
               onChange={(e) => setFilterGroupId(e.target.value)}
             >
               <option value="">All groups</option>
-              {groups.map((g) => (
+              {(groups || []).map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.name}
                 </option>
@@ -431,7 +467,7 @@ export default function ExamsPage() {
               onChange={(e) => setFilterYear(e.target.value)}
             >
               <option value="">All years</option>
-              {years.map((y) => (
+              {(years || []).map((y) => (
                 <option key={y} value={y}>
                   {y}
                 </option>
@@ -505,7 +541,7 @@ export default function ExamsPage() {
               onChange={(e) => setRankGroupId(e.target.value)}
             >
               <option value="">All groups</option>
-              {groups.map((g) => (
+              {(groups || []).map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.name}
                 </option>
@@ -517,7 +553,7 @@ export default function ExamsPage() {
               onChange={(e) => setRankExamId(e.target.value)}
             >
               <option value="">All exams</option>
-              {exams.map((e) => (
+              {(exams || []).map((e) => (
                 <option key={e.id} value={e.id}>
                   {e.name}
                 </option>
@@ -529,7 +565,7 @@ export default function ExamsPage() {
               onChange={(e) => setRankYear(e.target.value)}
             >
               <option value="">All years</option>
-              {years.map((y) => (
+              {(years || []).map((y) => (
                 <option key={y} value={y}>
                   {y}
                 </option>
@@ -561,21 +597,65 @@ export default function ExamsPage() {
         title="Add exam"
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <Select
-            label="Group"
-            value={form.groupId}
-            onChange={(e) => setForm({ ...form, groupId: e.target.value })}
-            required
-          >
-            <option value="" disabled>
-              Select group
-            </option>
-            {groups.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name}
-              </option>
-            ))}
-          </Select>
+          <div className="relative">
+            <div className="relative">
+              <Search
+                size={14}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-muted)]"
+              />
+              <Input
+                label="Group"
+                className="pl-8"
+                placeholder="Search groups..."
+                value={groupSearch}
+                onChange={(e) => {
+                  setGroupSearch(e.target.value);
+                  setForm({ ...form, groupId: "" });
+                  setGroupDropdownOpen(true);
+                }}
+                onFocus={() => setGroupDropdownOpen(true)}
+                onBlur={() =>
+                  setTimeout(() => setGroupDropdownOpen(false), 150)
+                }
+                required
+              />
+            </div>
+            {groupDropdownOpen && (
+              <div
+                className="absolute z-10 mt-1 w-full max-h-48 overflow-y-auto glass-panel rounded-xl shadow-lg"
+                style={{ backgroundColor: "rgb(var(--surface))" }}
+              >
+                {filteredGroups.length === 0 ? (
+                  <p className="text-sm text-[color:var(--text-muted)] px-3 py-2">
+                    No matching groups.
+                  </p>
+                ) : (
+                  filteredGroups.map((group) => (
+                    <button
+                      type="button"
+                      key={group.id}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => selectExamGroup(group)}
+                      className="w-full text-left px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <span className="block">{group.name}</span>
+                      {(group.subjectGrade?.subject?.name ||
+                        group.subjectGrade?.grade?.name) && (
+                        <span className="block text-xs text-[color:var(--text-muted)]">
+                          {[
+                            group.subjectGrade?.subject?.name,
+                            group.subjectGrade?.grade?.name,
+                          ]
+                            .filter(Boolean)
+                            .join(" — ")}
+                        </span>
+                      )}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
           <Input
             label="Exam name"
             value={form.name}
@@ -677,7 +757,7 @@ export default function ExamsPage() {
                 </tr>
               </thead>
               <tbody>
-                {examResults.map((r) => (
+                {(examResults || []).map((r) => (
                   <tr
                     key={r.id}
                     className="border-t border-black/5 dark:border-white/10"
@@ -750,7 +830,7 @@ export default function ExamsPage() {
                 <Trophy size={12} /> Ranking (best attempt per student)
               </p>
               <ol className="text-sm flex flex-col gap-1">
-                {ranking.map((r) => (
+                {(ranking || []).map((r) => (
                   <li key={r.studentId} className="flex justify-between">
                     <span>
                       #{r.rank} {r.studentName}
@@ -787,7 +867,7 @@ export default function ExamsPage() {
                 }
               >
                 <option value="">Select status</option>
-                {statuses.map((s) => (
+                {(statuses || []).map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>

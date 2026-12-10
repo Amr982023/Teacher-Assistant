@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Api.Middleware;
 using Api.Security;
@@ -15,6 +16,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,8 +36,22 @@ builder.Configuration.GetSection("Jwt").Bind(jwtSettings);
 // ---------------------------------------------------------------------------
 // Persistence
 // ---------------------------------------------------------------------------
+var databaseProvider = builder.Configuration.GetValue<string>("DatabaseProvider") ?? "MSSQL";
+var connectionString = databaseProvider.ToUpper() == "POSTGRESQL"
+    ? builder.Configuration.GetConnectionString("PostgreSQL")
+    : builder.Configuration.GetConnectionString("DefaultConnection");
+
 builder.Services.AddDbContext<CenterDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    if (databaseProvider.ToUpper() == "POSTGRESQL")
+    {
+        options.UseNpgsql(connectionString);
+    }
+    else
+    {
+        options.UseSqlServer(connectionString);
+    }
+});
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
@@ -87,6 +103,7 @@ builder.Services.AddControllers()
     {
         o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
         o.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+        o.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
 builder.Services.AddEndpointsApiExplorer();

@@ -146,11 +146,17 @@ function FeeHandlersTab() {
 
   async function handleAdd(e) {
     e.preventDefault();
+    const fees = Number(form.fees);
+    if (!Number.isFinite(fees) || fees <= 0) {
+      alert("Fees must be greater than zero.");
+      return;
+    }
+
     try {
       await lookupsApi.createSubjectGradeHandler({
         subjectId: Number(form.subjectId),
         gradeId: Number(form.gradeId),
-        fees: Number(form.fees),
+        fees,
       });
       setForm({ subjectId: "", gradeId: "", fees: "" });
       load();
@@ -206,7 +212,7 @@ function FeeHandlersTab() {
           <Input
             label="Fees"
             type="number"
-            min={0}
+            min="0.01"
             step="0.01"
             value={form.fees}
             onChange={(e) => setForm({ ...form, fees: e.target.value })}
@@ -226,7 +232,11 @@ function FeeHandlersTab() {
               render: (r) => r.subject?.name,
             },
             { key: "grade", header: "Grade", render: (r) => r.grade?.name },
-            { key: "sessionFees", header: "Fees" },
+            {
+              key: "sessionFees",
+              header: "Fees",
+              render: (row) => row.sessionFees ?? row.fees ?? "—",
+            },
           ]}
           rows={rows}
           loading={loading}
