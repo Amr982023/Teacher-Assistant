@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CenterApp.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16011d85e83c6ad424966eb347467d1f066ea97c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc18e752a39117e9f5e5b33efdf473469266eb5b")]
 [assembly: System.Reflection.AssemblyProductAttribute("CenterApp.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CenterApp.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
