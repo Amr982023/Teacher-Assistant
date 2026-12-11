@@ -10,7 +10,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://localhost:62465",
+        target: "https://teacherassistant.runasp.net/",
         changeOrigin: true,
       },
     },
