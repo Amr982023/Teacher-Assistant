@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Common;
 using Application.DTOs;
 using Application.ServicesInterfaces;
 using Domain.Common;
@@ -21,7 +22,8 @@ namespace Application.Services
         }
 
         public async Task<Result<Payment>> CreateAsync(
-     int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null)
+            int studentId, int groupId, int performedByUserId, decimal amount, int year, int month,
+            string? comment = null, int? paymentMethodId = null)
         {
             var student = await _uow.Students.GetByIdAsync(studentId);
             if (student is null)
@@ -33,23 +35,93 @@ namespace Application.Services
             if (user is null)
                 return Result<Payment>.Failure("User (cashier) not found.");
 
-            // NEW: block a duplicate payment for the same student/group/year/month
+            var methodCheck = await ValidatePaymentMethodAsync(paymentMethodId);
+            if (!methodCheck.IsSuccess)
+                return Result<Payment>.Failure(methodCheck.ErrorMessage!);
+
+            amount = CashDrawerMath.Round(amount);
+
             var studentPayments = await _uow.Payments.GetByStudentAsync(studentId);
             var alreadyPaid = studentPayments.Any(p =>
                 p.Group.Id == groupId && p.Year == year && p.Month == month);
             if (alreadyPaid)
-                return Result<Payment>.Failure($"A payment for {student.FirstName} {student.LastName} in this group for {month}/{year} already exists.");
+                return Result<Payment>.Failure(
+                    $"يوجد سداد مسجّل بالفعل لـ {student.FirstName} {student.LastName} في هذه المجموعة لشهر {month}/{year}. استخدم «سداد المتبقي» لإضافة مبلغ آخر على نفس الشهر.");
 
             var result = Payment.Create(student, group, user, amount, year, month, comment);
             if (!result.IsSuccess)
                 return Result<Payment>.Failure(result.ErrorMessage!);
+
             await _uow.Payments.AddAsync(result.Value!);
             await _uow.SaveChangesAsync();
 
-            await _cashDrawer.RecordPaymentAsync(
-                result.Value!.Id, amount, $"Payment from {student.FirstName} {student.LastName}");
+            var drawer = await _cashDrawer.RecordPaymentAsync(
+                result.Value!.Id, amount, paymentMethodId, performedByUserId,
+                $"تحصيل من {student.FirstName} {student.LastName}", CashTransactionKind.Collection);
+
+            if (!drawer.IsSuccess)
+                return Result<Payment>.Failure(
+                    $"حُفظت الدفعة #{result.Value.Id} لكن لم تُسجَّل في الصندوق: {drawer.ErrorMessage} أضف حركة يدوية لتغطية الفرق.");
 
             return Result<Payment>.Success(result.Value!);
+        }
+
+        public async Task<Result<Payment>> SettleAsync(
+            int paymentId, decimal amount, int? paymentMethodId, int performedByUserId, string? comment = null)
+        {
+            var methodCheck = await ValidatePaymentMethodAsync(paymentMethodId);
+            if (!methodCheck.IsSuccess)
+                return Result<Payment>.Failure(methodCheck.ErrorMessage!);
+
+            var rounded = CashDrawerMath.Round(amount);
+            if (rounded <= 0)
+                return Result<Payment>.Failure("المبلغ يجب أن يكون أكبر من صفر.");
+
+            // The billing row and its cash movement commit inside ONE serializable
+            // transaction. Two people settling the same student-month at the same moment
+            // cannot both read the old amount and overwrite each other: the second is
+            // aborted by the database and retried against the updated row, so the row and
+            // the drawer always agree on how much was collected.
+            return await _uow.CashTransactions.ExecuteSerializedAsync(async () =>
+            {
+                var payment = await _uow.Payments.GetByIdAsync(paymentId);
+                if (payment is null)
+                    return Result<Payment>.Failure("الدفعة غير موجودة.");
+
+                var user = await _uow.Users.GetByIdAsync(performedByUserId);
+                if (user is null)
+                    return Result<Payment>.Failure("المستخدم غير موجود.");
+
+                var added = payment.AddCollection(rounded, comment);
+                if (!added.IsSuccess)
+                    return Result<Payment>.Failure(added.ErrorMessage!);
+
+                await _uow.Payments.UpdateAsync(payment);
+                await _uow.SaveChangesAsync();
+
+                var drawer = await _cashDrawer.RecordPaymentInOpenTransactionAsync(
+                    payment.Id, rounded, paymentMethodId, performedByUserId,
+                    $"سداد متبقٍّ للدفعة #{payment.Id}", CashTransactionKind.Settlement);
+
+                if (!drawer.IsSuccess)
+                    throw new InvalidOperationException(drawer.ErrorMessage);
+
+                return Result<Payment>.Success(payment);
+            });
+        }
+
+        private async Task<Result<bool>> ValidatePaymentMethodAsync(int? paymentMethodId)
+        {
+            if (!paymentMethodId.HasValue)
+                return Result<bool>.Success(true);
+
+            var method = await _uow.PaymentMethods.GetByIdAsync(paymentMethodId.Value);
+            if (method is null)
+                return Result<bool>.Failure("طريقة الدفع غير موجودة.");
+            if (!method.IsActive)
+                return Result<bool>.Failure("طريقة الدفع موقوفة ولا يمكن استخدامها.");
+
+            return Result<bool>.Success(true);
         }
 
         public async Task<Result<Payment>> GetByIdAsync(int id)
@@ -75,7 +147,7 @@ namespace Application.Services
             return Result<IEnumerable<Payment>>.Success(payments);
         }
 
-        public async Task<Result<bool>> DeleteAsync(int id)
+        public async Task<Result<bool>> DeleteAsync(int id, int? performedByUserId = null)
         {
             var payment = await _uow.Payments.GetByIdAsync(id);
             if (payment is null)
@@ -85,7 +157,8 @@ namespace Application.Services
 
             // Put the money back out of the drawer rather than mutating ledger history.
             await _cashDrawer.RecordReversalAsync(
-                CashTransactionSource.Payment, id, payment.Amount, $"Reversal: deleted payment #{id}");
+                CashTransactionSource.Payment, id, payment.Amount, performedByUserId,
+                $"عكس حذف الدفعة #{id}");
 
             return Result<bool>.Success(true);
         }

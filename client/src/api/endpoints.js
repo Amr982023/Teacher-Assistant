@@ -24,9 +24,19 @@ export const deductionsApi = {
 };
 
 export const cashDrawerApi = {
+  currentSession: () =>
+    api.get("/cash-drawer/sessions/current").then((r) => r.data),
+  openSession: (notes) =>
+    api.post("/cash-drawer/sessions/open", { notes }).then((r) => r.data),
+  closeSession: (id, countedCash, notes) =>
+    api
+      .post(`/cash-drawer/sessions/${id}/close`, { countedCash, notes })
+      .then((r) => r.data),
+  sessions: (page = 1, pageSize = 20) =>
+    api.get("/cash-drawer/sessions", { params: { page, pageSize } }).then((r) => r.data),
+  session: (id) => api.get(`/cash-drawer/sessions/${id}`).then((r) => r.data),
   summary: (params = {}) =>
     api.get("/cash-drawer/summary", { params }).then((r) => r.data),
-  // params: { from, to, page, pageSize } — any subset
   ledger: (params = {}) =>
     api.get("/cash-drawer/ledger", { params }).then((r) => r.data),
   addManual: (payload) =>
@@ -200,6 +210,8 @@ export const paymentsApi = {
   outstanding: (params = {}) =>
     api.get("/payments/outstanding", { params }).then((r) => r.data),
   create: (payload) => api.post("/payments", payload).then((r) => r.data),
+  settle: (id, payload) =>
+    api.post(`/payments/${id}/settle`, payload).then((r) => r.data),
   notify: (id, opts) =>
     api
       .post(`/payments/${id}/notify`, null, { params: opts })
@@ -244,6 +256,15 @@ export const lookupsApi = {
     api.post("/lookups/exam-statuses", { name }).then((r) => r.data),
   removeExamStatus: (id) =>
     api.delete(`/lookups/exam-statuses/${id}`).then((r) => r.data),
+
+  paymentMethods: (onlyActive = false) =>
+    api
+      .get("/lookups/payment-methods", { params: { onlyActive } })
+      .then((r) => r.data),
+  createPaymentMethod: (payload) =>
+    api.post("/lookups/payment-methods", payload).then((r) => r.data),
+  updatePaymentMethod: (id, payload) =>
+    api.put(`/lookups/payment-methods/${id}`, payload).then((r) => r.data),
 
   paymentSettings: () =>
     api.get("/lookups/payment-settings").then((r) => r.data),

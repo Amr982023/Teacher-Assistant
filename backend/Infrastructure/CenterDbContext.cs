@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,6 +24,8 @@ namespace Infrastructure
         public DbSet<Subject> Subjects => Set<Subject>();
         public DbSet<Deduction> Deductions => Set<Deduction>();
         public DbSet<CashTransaction> CashTransactions => Set<CashTransaction>();
+        public DbSet<PaymentMethod> PaymentMethods => Set<PaymentMethod>();
+        public DbSet<DrawerSession> DrawerSessions => Set<DrawerSession>();
         public DbSet<SubjectGradeHandler> SubjectGradeHandlers => Set<SubjectGradeHandler>();
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<GroupSchedule> GroupSchedules => Set<GroupSchedule>();

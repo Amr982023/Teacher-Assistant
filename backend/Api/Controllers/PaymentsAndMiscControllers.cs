@@ -1,4 +1,5 @@
 using Api.Security;
+using Application.DTOs;
 using Application.ServicesInterfaces;
 using Domain.Common.Roles;
 using Microsoft.AspNetCore.Mvc;
@@ -17,7 +18,7 @@ namespace Api.Controllers
             _notifications = notifications;
         }
 
-        public record CreatePaymentRequest(int StudentId, int GroupId, decimal Amount, int Year, int Month, string? Comment);
+        public record CreatePaymentRequest(int StudentId, int GroupId, decimal Amount, int Year, int Month, string? Comment, int? PaymentMethodId);
 
         [HttpGet("{id:int}")]
         [RequirePermission(Permissions.ViewPayments)]
@@ -46,9 +47,16 @@ namespace Api.Controllers
         [RequirePermission(Permissions.ManagePayments)]
         public async Task<IActionResult> Create([FromBody] CreatePaymentRequest r)
         {
-            var result = await _payments.CreateAsync(r.StudentId, r.GroupId, CurrentUserId, r.Amount, r.Year, r.Month, r.Comment);
+            var result = await _payments.CreateAsync(
+                r.StudentId, r.GroupId, CurrentUserId, r.Amount, r.Year, r.Month, r.Comment, r.PaymentMethodId);
             return FromResultCreated(result, nameof(GetById), new { id = result.Value?.Id });
         }
+
+        /// <summary>Collects the rest of a month against the payment row that already exists.</summary>
+        [HttpPost("{id:int}/settle")]
+        [RequirePermission(Permissions.ManagePayments)]
+        public async Task<IActionResult> Settle(int id, [FromBody] SettlePaymentRequest r)
+            => FromResult(await _payments.SettleAsync(id, r.Amount, r.PaymentMethodId, CurrentUserId, r.Comment));
 
         [HttpPost("{id:int}/notify")]
         [RequirePermission(Permissions.ManagePayments)]
@@ -60,7 +68,7 @@ namespace Api.Controllers
 
         [HttpDelete("{id:int}")]
         [RequirePermission(Permissions.ManagePayments)]
-        public async Task<IActionResult> Delete(int id) => FromResult(await _payments.DeleteAsync(id));
+        public async Task<IActionResult> Delete(int id) => FromResult(await _payments.DeleteAsync(id, CurrentUserId));
     }
 
     [Route("api/student-registrations")]

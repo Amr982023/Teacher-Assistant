@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Plus, Send, Mail, MessageCircle, ChevronRight } from "lucide-react";
 import { paymentsApi, groupsApi, lookupsApi } from "../../api/endpoints";
 import { apiErrorMessage } from "../../api/client";
+import { money } from "../../lib/money";
 import DataTable from "../../components/ui/DataTable";
 import Modal from "../../components/ui/Modal";
 import PageHeader from "../../components/ui/PageHeader";
@@ -53,6 +54,14 @@ export default function PaymentsPage() {
 
   const [dueInfo, setDueInfo] = useState(null);
   const [form, setForm] = useState({ amount: "", comment: "" });
+  const [paymentMethodId, setPaymentMethodId] = useState("");
+  const [methods, setMethods] = useState([]);
+  const [settleRow, setSettleRow] = useState(null);
+  const [settleAmount, setSettleAmount] = useState("");
+  const [settleMethodId, setSettleMethodId] = useState("");
+  const [settleComment, setSettleComment] = useState("");
+  const [settleError, setSettleError] = useState("");
+  const [settleBusy, setSettleBusy] = useState(false);
   const [error, setError] = useState("");
   const [notifying, setNotifying] = useState(null); // `${paymentId}-${channel}` while in flight
 
@@ -65,6 +74,13 @@ export default function PaymentsPage() {
       setGrades(g);
       setSubjects(s);
     });
+  }, []);
+
+  useEffect(() => {
+    lookupsApi
+      .paymentMethods(true)
+      .then(setMethods)
+      .catch(() => setMethods([]));
   }, []);
 
   // Load groups with grade/subject filters
@@ -168,6 +184,7 @@ export default function PaymentsPage() {
   function openModalForPayment() {
     setError("");
     setForm({ amount: "", comment: "" });
+    setPaymentMethodId("");
     setDueInfo(null);
     setModalStep(1);
     setModalGroupSearch("");
@@ -238,6 +255,7 @@ export default function PaymentsPage() {
         year,
         month: modalMonth,
         comment: differsFromDue ? form.comment || null : null,
+        paymentMethodId: paymentMethodId ? Number(paymentMethodId) : null,
       });
       await paymentsApi.notify(created.id, {
         sendEmail: true,
@@ -248,6 +266,34 @@ export default function PaymentsPage() {
       loadPaymentsWithFilters();
     } catch (err) {
       setError(apiErrorMessage(err));
+    }
+  }
+
+  function openSettle(row) {
+    setSettleRow(row);
+    setSettleAmount("");
+    setSettleMethodId("");
+    setSettleComment("");
+    setSettleError("");
+  }
+
+  async function handleSettle(e) {
+    e.preventDefault();
+    if (!settleRow) return;
+    setSettleBusy(true);
+    setSettleError("");
+    try {
+      await paymentsApi.settle(settleRow.id, {
+        amount: Number(settleAmount),
+        paymentMethodId: settleMethodId ? Number(settleMethodId) : null,
+        comment: settleComment || null,
+      });
+      setSettleRow(null);
+      loadPaymentsWithFilters();
+    } catch (err) {
+      setSettleError(apiErrorMessage(err));
+    } finally {
+      setSettleBusy(false);
     }
   }
 
@@ -283,6 +329,17 @@ export default function PaymentsPage() {
       key: "dateTime",
       header: "Recorded on",
       render: (r) => new Date(r.dateTime).toLocaleString(),
+    },
+    {
+      key: "settle",
+      header: "سداد",
+      render: (r) => (
+        <PermissionGate permission={PERMISSIONS.ManagePayments}>
+          <Button type="button" variant="ghost" onClick={() => openSettle(r)}>
+            سداد متبقٍّ
+          </Button>
+        </PermissionGate>
+      ),
     },
     {
       key: "actions",
@@ -613,6 +670,18 @@ export default function PaymentsPage() {
               )}
             </div>
 
+            <Select
+              label="طريقة الدفع"
+              value={paymentMethodId}
+              onChange={(e) => setPaymentMethodId(e.target.value)}
+            >
+              <option value="">الافتراضي (نقد)</option>
+              {methods.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </Select>
             {form.amount && dueInfo && Number(form.amount) !== (dueInfo.isScholarship ? 0 : dueInfo.dueAmount) && (
               <Input
                 label="Reason for adjustment"
@@ -635,6 +704,56 @@ export default function PaymentsPage() {
               </Button>
               <Button type="submit" icon={Send}>
                 Record & notify
+              </Button>
+            </div>
+          </form>
+        )}
+      </Modal>
+
+      <Modal
+        open={!!settleRow}
+        onClose={() => setSettleRow(null)}
+        title="سداد المتبقي على دفعة قائمة"
+      >
+        {settleRow && (
+          <form onSubmit={handleSettle} className="flex flex-col gap-3">
+            <p className="text-sm text-[color:var(--text-muted)]">
+              الدفعة #{settleRow.id} — شهر {settleRow.month}/{settleRow.year} — المسجّل حالياً{" "}
+              <b>{money(settleRow.amount)}</b>
+            </p>
+            <Input
+              label="المبلغ المُحصّل الآن"
+              type="number"
+              min={0.01}
+              step="0.01"
+              value={settleAmount}
+              onChange={(e) => setSettleAmount(e.target.value)}
+              required
+            />
+            <Select
+              label="طريقة الدفع"
+              value={settleMethodId}
+              onChange={(e) => setSettleMethodId(e.target.value)}
+            >
+              <option value="">الافتراضي (نقد)</option>
+              {methods.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </Select>
+            <Input
+              label="ملاحظة (اختياري)"
+              value={settleComment}
+              onChange={(e) => setSettleComment(e.target.value)}
+            />
+            {settleError && <p className="text-sm text-red-500">{settleError}</p>}
+            <div className="flex justify-end gap-2 mt-2">
+              <Button type="button" variant="ghost" onClick={() => setSettleRow(null)}>
+                إلغاء
+              </Button>
+              <Button type="submit" disabled={settleBusy}>
+                تسجيل السداد
               </Button>
             </div>
           </form>

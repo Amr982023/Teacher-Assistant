@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,6 +42,10 @@ namespace Application.DependencyInjection
             services.AddScoped<IPaymentSettingsService, PaymentSettingsService>();
             services.AddScoped<IDeductionService, DeductionService>();
             services.AddScoped<ICashDrawerService, CashDrawerService>();
+            services.AddScoped<IPaymentMethodService, PaymentMethodService>();
+
+            // One clock decides what "today" means for money (centre timezone, not UTC).
+            services.AddSingleton<Application.Common.IBusinessClock, Application.Common.BusinessClock>();
 
 
             return services;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Application.DTOs;
@@ -21,7 +21,8 @@ namespace Application.Services
         }
 
         public async Task<Result<Deduction>> CreateAsync(
-            string name, string? description, decimal amount, int? studentId, int? groupId)
+            string name, string? description, decimal amount, int? studentId, int? groupId,
+            int? paymentMethodId = null, int? performedByUserId = null)
         {
             Student? student = null;
             if (studentId.HasValue)
@@ -47,7 +48,12 @@ namespace Application.Services
             await _uow.SaveChangesAsync();
 
             // Every deduction pulls money out of the drawer.
-            await _cashDrawer.RecordDeductionAsync(created.Value!.Id, amount, $"Deduction: {name}");
+            var drawer = await _cashDrawer.RecordDeductionAsync(
+                created.Value!.Id, amount, paymentMethodId, performedByUserId, $"خصم: {name}");
+
+            if (!drawer.IsSuccess)
+                return Result<Deduction>.Failure(
+                    $"حُفظ الخصم #{created.Value.Id} لكن لم يُقيَّد في الصندوق: {drawer.ErrorMessage}");
 
             return created;
         }
@@ -68,7 +74,7 @@ namespace Application.Services
                 new PagedResult<DeductionDto>(pageItems, total, page, pageSize));
         }
 
-        public async Task<Result<bool>> DeleteAsync(int id)
+        public async Task<Result<bool>> DeleteAsync(int id, int? performedByUserId = null)
         {
             var deduction = await _uow.Deductions.GetByIdAsync(id);
             if (deduction is null)
@@ -79,8 +85,8 @@ namespace Application.Services
 
             // Put the money back in the ledger rather than mutating history.
             await _cashDrawer.RecordReversalAsync(
-                CashTransactionSource.Deduction, id, deduction.Amount,
-                $"Reversal: deleted deduction '{deduction.Name}'");
+                CashTransactionSource.Deduction, id, deduction.Amount, performedByUserId,
+                $"عكس حذف الخصم «{deduction.Name}»");
 
             return Result<bool>.Success(true);
         }

@@ -72,6 +72,9 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                     b.Property<decimal>("BalanceAfter")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateOnly>("BusinessDate")
+                        .HasColumnType("date");
+
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("timestamp with time zone");
 
@@ -80,9 +83,23 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
+                    b.Property<int?>("DrawerSessionId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("Note")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
+
+                    b.Property<int?>("PaymentMethodId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("RecordedByUserId")
+                        .HasColumnType("integer");
 
                     b.Property<int?>("ReferenceId")
                         .HasColumnType("integer");
@@ -94,9 +111,17 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BusinessDate");
+
                     b.HasIndex("DateTime");
 
+                    b.HasIndex("DrawerSessionId");
+
                     b.HasIndex("Id");
+
+                    b.HasIndex("PaymentMethodId");
+
+                    b.HasIndex("Source", "ReferenceId");
 
                     b.ToTable("CashTransactions", (string)null);
                 });
@@ -206,6 +231,75 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                             Frequency = 1,
                             HourOfDay = 8
                         });
+                });
+
+            modelBuilder.Entity("Domain.Models.DrawerSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CloseNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("ClosedByUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("CountedCash")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("ExpectedCashClosing")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("ExpectedClosing")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsAutoOpened")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime>("OpenedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("OpenedByUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("OpeningBalance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("OpeningCash")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<decimal?>("Variance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClosedByUserId");
+
+                    b.HasIndex("OpenedAt");
+
+                    b.HasIndex("OpenedByUserId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("DrawerSessions", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Exam", b =>
@@ -574,6 +668,42 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                     b.ToTable("Payments", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Models.PaymentMethod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsCash")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<int>("SortOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("PaymentMethods", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Models.PaymentSettings", b =>
                 {
                     b.Property<int>("Id")
@@ -873,6 +1003,23 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Domain.Models.CashTransaction", b =>
+                {
+                    b.HasOne("Domain.Models.DrawerSession", "DrawerSession")
+                        .WithMany()
+                        .HasForeignKey("DrawerSessionId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Domain.Models.PaymentMethod", "PaymentMethod")
+                        .WithMany()
+                        .HasForeignKey("PaymentMethodId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("DrawerSession");
+
+                    b.Navigation("PaymentMethod");
+                });
+
             modelBuilder.Entity("Domain.Models.ClassSession", b =>
                 {
                     b.HasOne("Domain.Models.Group", "Group")
@@ -907,6 +1054,23 @@ namespace Infrastructure.PostgreSQL.Migrations.Migrations
                     b.Navigation("Group");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Domain.Models.DrawerSession", b =>
+                {
+                    b.HasOne("Domain.Models.User", "ClosedBy")
+                        .WithMany()
+                        .HasForeignKey("ClosedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Domain.Models.User", "OpenedBy")
+                        .WithMany()
+                        .HasForeignKey("OpenedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("ClosedBy");
+
+                    b.Navigation("OpenedBy");
                 });
 
             modelBuilder.Entity("Domain.Models.Exam", b =>

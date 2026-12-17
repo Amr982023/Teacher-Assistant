@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Application.DTOs;
 using Domain.Common;
@@ -9,12 +9,18 @@ namespace Application.ServicesInterfaces
     public interface IPaymentService
     {
         /// <summary>New signature — a payment is always recorded against a specific group.</summary>
-        Task<Result<Payment>> CreateAsync(int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null);
+        Task<Result<Payment>> CreateAsync(int studentId, int groupId, int performedByUserId, decimal amount, int year, int month, string? comment = null, int? paymentMethodId = null);
+
+        /// <summary>
+        /// Collects the remaining balance of an existing payment (partial payments).
+        /// Adds to the same billing row and writes a new cash movement dated today.
+        /// </summary>
+        Task<Result<Payment>> SettleAsync(int paymentId, decimal amount, int? paymentMethodId, int performedByUserId, string? comment = null);
 
         Task<Result<Payment>> GetByIdAsync(int id);
         Task<Result<IEnumerable<Payment>>> GetByStudentAsync(int studentId);
         Task<Result<IEnumerable<Payment>>> GetAllAsync();
-        Task<Result<bool>> DeleteAsync(int id);
+        Task<Result<bool>> DeleteAsync(int id, int? performedByUserId = null);
 
         /// <summary>Due vs. paid vs. balance for one student/group/year/month — used by the payment form.</summary>
         Task<Result<PaymentDueInfoDto>> GetDueInfoAsync(int studentId, int groupId, int year, int month);

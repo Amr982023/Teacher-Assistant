@@ -309,12 +309,101 @@ function PaymentSettingsTab() {
   );
 }
 
+function PaymentMethodsTab() {
+  const [items, setItems] = useState([]);
+  const [name, setName] = useState("");
+  const [isCash, setIsCash] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  function load() {
+    setLoading(true);
+    lookupsApi
+      .paymentMethods(false)
+      .then(setItems)
+      .catch((err) => setError(apiErrorMessage(err)))
+      .finally(() => setLoading(false));
+  }
+  useEffect(load, []);
+
+  async function handleAdd(e) {
+    e.preventDefault();
+    setError("");
+    try {
+      await lookupsApi.createPaymentMethod({ name, isCash, sortOrder: items.length + 1 });
+      setName("");
+      setIsCash(false);
+      load();
+    } catch (err) {
+      setError(apiErrorMessage(err));
+    }
+  }
+
+  async function toggleActive(item) {
+    setError("");
+    try {
+      await lookupsApi.updatePaymentMethod(item.id, {
+        name: item.name,
+        isCash: item.isCash,
+        sortOrder: item.sortOrder,
+        isActive: !item.isActive,
+      });
+      load();
+    } catch (err) {
+      setError(apiErrorMessage(err));
+    }
+  }
+
+  return (
+    <PermissionGate permission={PERMISSIONS.ManageLookups}>
+      <div className="flex flex-col gap-4 max-w-2xl">
+        <form onSubmit={handleAdd} className="glass-panel p-4 flex flex-wrap items-end gap-3">
+          <Input label="اسم الطريقة" value={name} onChange={(e) => setName(e.target.value)} required />
+          <label className="flex items-center gap-2 text-sm pb-2">
+            <input type="checkbox" checked={isCash} onChange={(e) => setIsCash(e.target.checked)} />
+            تُعدّ نقداً في الدرج
+          </label>
+          <Button type="submit">إضافة</Button>
+        </form>
+        {error && <p className="text-sm text-red-500">{error}</p>}
+        <p className="text-xs text-[color:var(--text-muted)]">
+          الطريقة التي تُعلَّم «نقداً» هي وحدها ما يُقارَن بالنقد المعدود عند إغلاق الصندوق.
+        </p>
+        {loading ? (
+          <p className="text-sm text-[color:var(--text-muted)]">جارٍ التحميل…</p>
+        ) : (
+          <DataTable
+            columns={[
+              { key: "name", header: "الطريقة" },
+              { key: "isCash", header: "نقد", render: (r) => (r.isCash ? "نعم" : "لا") },
+              { key: "isActive", header: "الحالة", render: (r) => (r.isActive ? "مفعّلة" : "موقوفة") },
+              {
+                key: "actions",
+                header: "",
+                render: (r) => (
+                  <Button type="button" variant="ghost" onClick={() => toggleActive(r)}>
+                    {r.isActive ? "إيقاف" : "تفعيل"}
+                  </Button>
+                ),
+              },
+            ]}
+            rows={items}
+            loading={false}
+            emptyLabel="لا توجد طرق دفع."
+          />
+        )}
+      </div>
+    </PermissionGate>
+  );
+}
+
 export default function LookupsPage() {
   const [active, setActive] = useState("grades");
   const tabs = [
     ...SIMPLE_TABS.slice(0, 2),
     { key: "fees", label: "Subject fees" },
     ...SIMPLE_TABS.slice(2),
+    { key: "paymentMethods", label: "طرق الدفع" },
     { key: "paymentSettings", label: "Payment settings" },
   ];
 
@@ -344,6 +433,8 @@ export default function LookupsPage() {
 
       {active === "fees" ? (
         <FeeHandlersTab />
+      ) : active === "paymentMethods" ? (
+        <PaymentMethodsTab />
       ) : active === "paymentSettings" ? (
         <PaymentSettingsTab />
       ) : (

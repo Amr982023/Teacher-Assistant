@@ -1,4 +1,5 @@
 using Api.Security;
+using Application.DTOs;
 using Application.Services;
 using Application.ServicesInterfaces;
 using Domain.Common.Roles;
@@ -16,11 +17,12 @@ namespace Api.Controllers
         private readonly ISessionStatusService _sessionStatuses;
         private readonly IExamStatusService _examStatuses;
         private readonly IPaymentSettingsService _paymentSettings;
+        private readonly IPaymentMethodService _paymentMethods;
 
         public LookupsController(
             IGradeService grades, ISubjectService subjects, ISubjectGradeHandlerService sgh,
             IMessageTypeService messageTypes, ISessionStatusService sessionStatuses, IExamStatusService examStatuses,
-            IPaymentSettingsService paymentSettings)
+            IPaymentSettingsService paymentSettings, IPaymentMethodService paymentMethods)
         {
             _grades = grades;
             _subjects = subjects;
@@ -29,6 +31,7 @@ namespace Api.Controllers
             _sessionStatuses = sessionStatuses;
             _examStatuses = examStatuses;
             _paymentSettings = paymentSettings;
+            _paymentMethods = paymentMethods;
         }
 
         public record NameRequest(string Name);
@@ -120,6 +123,22 @@ namespace Api.Controllers
         [HttpGet("payment-settings")]
         [RequirePermission(Permissions.ViewLookups)]
         public async Task<IActionResult> GetPaymentSettings() => FromResult(await _paymentSettings.GetAsync());
+
+        // ---------- Payment methods (the drawer reconciles per method) ----------
+        [HttpGet("payment-methods")]
+        [RequirePermission(Permissions.ViewLookups)]
+        public async Task<IActionResult> GetPaymentMethods([FromQuery] bool onlyActive = false)
+            => FromResult(await _paymentMethods.GetAllAsync(onlyActive));
+
+        [HttpPost("payment-methods")]
+        [RequirePermission(Permissions.ManageLookups)]
+        public async Task<IActionResult> CreatePaymentMethod([FromBody] CreatePaymentMethodRequest r)
+            => FromResult(await _paymentMethods.CreateAsync(r));
+
+        [HttpPut("payment-methods/{id:int}")]
+        [RequirePermission(Permissions.ManageLookups)]
+        public async Task<IActionResult> UpdatePaymentMethod(int id, [FromBody] UpdatePaymentMethodRequest r)
+            => FromResult(await _paymentMethods.UpdateAsync(id, r));
 
         [HttpPut("payment-settings")]
         [RequirePermission(Permissions.ManageLookups)]

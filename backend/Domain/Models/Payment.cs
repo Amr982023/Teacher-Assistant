@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Domain.Common;
 namespace Domain.Models
 {
@@ -49,5 +49,18 @@ namespace Domain.Models
             return Result<Payment>.Success(
                 new Payment(student, group, user, amount, year, month, comment));
         }
+        public Result<bool> AddCollection(decimal amount, string? comment = null)
+        {
+            if (amount <= 0)
+                return Result<bool>.Failure("المبلغ يجب أن يكون أكبر من صفر.");
+
+            Amount += amount;
+
+            if (!string.IsNullOrWhiteSpace(comment))
+                Comment = comment.Trim();
+
+            return Result<bool>.Success(true);
+        }
+
     }
 }

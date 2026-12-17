@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Api.Security;
 using Application.ServicesInterfaces;
@@ -13,7 +13,7 @@ namespace Api.Controllers
         private readonly IDeductionService _deductions;
         public DeductionsController(IDeductionService deductions) => _deductions = deductions;
 
-        public record CreateDeductionRequest(string Name, string? Description, decimal Amount, int? StudentId, int? GroupId);
+        public record CreateDeductionRequest(string Name, string? Description, decimal Amount, int? StudentId, int? GroupId, int? PaymentMethodId);
 
         [HttpGet]
         [RequirePermission(Permissions.ViewDeductions)]
@@ -26,12 +26,13 @@ namespace Api.Controllers
         [RequirePermission(Permissions.ManageDeductions)]
         public async Task<IActionResult> Create([FromBody] CreateDeductionRequest r)
         {
-            var result = await _deductions.CreateAsync(r.Name, r.Description, r.Amount, r.StudentId, r.GroupId);
+            var result = await _deductions.CreateAsync(
+                r.Name, r.Description, r.Amount, r.StudentId, r.GroupId, r.PaymentMethodId, CurrentUserId);
             return FromResult(result);
         }
 
         [HttpDelete("{id:int}")]
         [RequirePermission(Permissions.ManageDeductions)]
-        public async Task<IActionResult> Delete(int id) => FromResult(await _deductions.DeleteAsync(id));
+        public async Task<IActionResult> Delete(int id) => FromResult(await _deductions.DeleteAsync(id, CurrentUserId));
     }
 }

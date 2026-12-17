@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -46,6 +46,8 @@ namespace Infrastructure.Repository.UOW
 
         private IDeductionRepository? _deductions;
         private ICashTransactionRepository? _cashTransactions;
+        private IPaymentMethodRepository? _paymentMethods;
+        private IDrawerSessionRepository? _drawerSessions;
 
         // ---------- Core ----------
         public IUser Users
@@ -119,6 +121,12 @@ namespace Infrastructure.Repository.UOW
 
         public ICashTransactionRepository CashTransactions
             => _cashTransactions ??= new CashTransactionRepository(_context);
+
+        public IPaymentMethodRepository PaymentMethods
+            => _paymentMethods ??= new PaymentMethodRepository(_context);
+
+        public IDrawerSessionRepository DrawerSessions
+            => _drawerSessions ??= new DrawerSessionRepository(_context);
 
         // ---------- Commit ----------
         public Task<int> SaveChangesAsync()

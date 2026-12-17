@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -37,6 +37,8 @@ namespace Domain.Interfaces.UOW
         // ---------- Deductions & Cash Drawer ----------
         IDeductionRepository Deductions { get; }
         ICashTransactionRepository CashTransactions { get; }
+        IPaymentMethodRepository PaymentMethods { get; }
+        IDrawerSessionRepository DrawerSessions { get; }
         Task<int> SaveChangesAsync();
         int SaveChanges();
     }
